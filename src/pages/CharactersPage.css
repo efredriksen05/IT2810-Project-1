@@ -2,16 +2,16 @@
     display: flex;
 }
 
-.left{
+.search-area{
     max-width: 56rem;
 }
 
-.right{
+.filter-area{
     display: none;
 }
 
 @media (min-width: 600px) {
-    .right {
+    .filter-area {
         display: block;
         width: 13rem;
         height: fit-content;

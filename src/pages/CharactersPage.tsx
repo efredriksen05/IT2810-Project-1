@@ -14,11 +14,15 @@ type Character = {
     image: string;
 };
 
+const filters = [
+    {title: 'Gender', options: ['Female', 'Male', 'Unknown'] },
+    {title: 'Species', options: ['Human', 'Aileen', 'Unknown']},
+    {title: 'Status', options: ['Alive', 'Dead', 'Unknown']}
+];
+
 export default function CharactersPage(){
 
     const [characters, setCharacters] = useState<Character[]>([]);
-
-    
     
     useEffect(() => {
         async function fetchCharacters(){
@@ -26,12 +30,11 @@ export default function CharactersPage(){
                 const response = await fetch("https://rickandmortyapi.com/api/character");
     
                 if (!response.ok) {
-                    throw new Error('Could not fetch characters')
+                    throw new Error(`Could not fetch characters: ${response.status}`)
                 }
     
                 const data = await response.json();
                 setCharacters(data.results);
-                console.log(data.results)
             } 
             catch(error) {
                 console.error(error);
@@ -42,15 +45,15 @@ export default function CharactersPage(){
 
     return(
         <>
-            <section className="content">
-                <div className='left'>
+            <main className="content">
+                <section className='search-area' aria-label='Characters'>
                     <form className="searchbar">
-                        <input type="search" className="searchfield" placeholder="Enter character name..."/>
+                        <input type="search" id='character-search' name='search' className="searchfield" placeholder="Enter character name..."/>
                         <button type="submit" className="search-button">
                             <img src={SearchIcon} alt="" className='search-icon'/>
                         </button>
                     </form>
-                    <div className='character-cards'>
+                    <section className='character-cards'>
                         {characters.map((character) => (
                             <CharacterCardSmall
                                 key={character.id}
@@ -58,48 +61,23 @@ export default function CharactersPage(){
                                 image={character.image}
                             />
                         ))}
-                    </div>
+                    </section>
+                </section>
+                <div className='filter-area' aria-label='Filters'>
+                    <aside className='filter-group'>
+                        {filters.map((filter) => (
+                            <fieldset key={filter.title} className='filter-group'>
+                                <legend>{filter.title}</legend>
+                                {filter.options.map((option) => (
+                                    <label key={option} className='checkbox-option'>
+                                        <input type="checkbox" name={filter.title.toLowerCase()} value={option.toLowerCase()}/> {option}
+                                    </label>
+                                ))}
+                            </fieldset>
+                        ))}
+                    </aside>
                 </div>
-                <div className='right'>
-                    <fieldset className='filter-group'>
-                        <h2>Gender</h2>
-                        <label className='checkbox-option'>
-                            <input type="checkbox" /> Female
-                        </label>
-                        <label className='checkbox-option'>
-                            <input type="checkbox" /> Male
-                        </label>
-                        <label className='checkbox-option'>
-                            <input type="checkbox" /> Unknown
-                        </label>
-                    </fieldset>
-
-                    <fieldset className='filter-group'>
-                        <h2>Spieces</h2>
-                        <label className='checkbox-option'>
-                            <input type="checkbox" /> Human
-                        </label>
-                        <label className='checkbox-option'>
-                            <input type="checkbox" /> Alieen
-                        </label>
-                        <label className='checkbox-option'>
-                            <input type="checkbox" /> Unknown
-                        </label>
-                    </fieldset>
-                    <fieldset className='filter-group'>
-                        <h2>Status</h2>
-                        <label className='checkbox-option'>
-                            <input type="checkbox" /> Alive
-                        </label>
-                        <label className='checkbox-option'>
-                            <input type="checkbox" /> Dead
-                        </label>
-                        <label className='checkbox-option'>
-                            <input type="checkbox" /> Unknown
-                        </label>
-                    </fieldset>
-                </div>
-            </section>
+            </main>
         </>
     )
 }
