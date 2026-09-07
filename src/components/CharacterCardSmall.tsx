@@ -9,20 +9,18 @@ type CharacterCardSmallProps = {
 
 export default function CharacterCardSmall({name, image}: CharacterCardSmallProps){
     return(
-        <>
             <article className='card-content'>
                 <img src={CardShape} alt="" className='card-shape'/>
                 <div className='character-info'>
                     <img src={image} alt="character image" className='character-image'/>
                     <p className='character-name'>{name}</p>
                     <div className='card-buttons'>
-                        <button className='details-button'>Details</button>
-                        <button className='favorite-button'>
-                            <img src={StarShape} alt="" className='star' />
+                        <button type='button' className='details-button'>Details</button>
+                        <button type='button' className='favorite-button'>
+                            <img src={StarShape} alt="" className='star' aria-label={`Add ${name} to favorites`}/>
                         </button>
                     </div>
                 </div>
             </article>
-        </>
     )
 }
