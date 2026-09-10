@@ -2,6 +2,7 @@ import './CharactersPage.css'
 
 import { useEffect, useState } from "react";
 import CharacterCardSmall from "../components/CharacterCardSmall";
+import CharacterDetailCard from "../components/CharacterDetailCard";
 import SearchIcon from "../assets/search.svg"
 
 import type { Character } from "../types/Character";
@@ -15,6 +16,7 @@ const filters = [
 export default function CharactersPage(){
 
     const [characters, setCharacters] = useState<Character[]>([]);
+    const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
     
     useEffect(() => {
         async function fetchCharacters(){
@@ -50,6 +52,7 @@ export default function CharactersPage(){
                                 key={character.id}
                                 name={character.name}
                                 image={character.image}
+                                onDetails={() => setSelectedCharacter(character)}
                             />
                         ))}
                     </section>
@@ -68,6 +71,12 @@ export default function CharactersPage(){
                         ))}
                     </aside>
                 </div>
+                {selectedCharacter && (
+                    <CharacterDetailCard
+                        character={selectedCharacter}
+                        onClose={() => setSelectedCharacter(null)}
+                    />
+                )}
             </main>
     )
 }
