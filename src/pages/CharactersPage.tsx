@@ -4,15 +4,7 @@ import { useEffect, useState } from "react";
 import CharacterCardSmall from "../components/CharacterCardSmall";
 import SearchIcon from "../assets/search.svg"
 
-type Character = {
-    id: number;
-    name: string;
-    species: string;
-    status: string;
-    gender: string;
-    origin: string;
-    image: string;
-};
+import type { Character } from "../types/Character";
 
 const filters = [
     {title: 'Gender', options: ['Female', 'Male', 'Unknown'] },
