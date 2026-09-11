@@ -23,6 +23,7 @@ const filters = [
 export default function CharactersPage(){
 
     const [characters, setCharacters] = useState<Character[]>([]);
+    const [searchQuery, setsearchQuery] = useState("");
     
     useEffect(() => {
         async function fetchCharacters(){
@@ -43,17 +44,19 @@ export default function CharactersPage(){
         fetchCharacters()
     }, [])
 
+    const filteredCharacters = characters.filter((character) => character.name.toLowerCase().includes(searchQuery.toLowerCase()));
+
     return(
             <main className="content">
                 <section className='search-area' aria-label='Characters'>
                     <form className="searchbar">
-                        <input type="search" id='character-search' name='search' className="searchfield" placeholder="Enter character name..."/>
+                        <input type="search" id='character-search' name='search' className="searchfield" placeholder="Enter character name..." value={searchQuery} onChange={(event) => setsearchQuery(event.target.value)}/>
                         <button type="submit" className="search-button">
                             <img src={SearchIcon} alt="" className='search-icon'/>
                         </button>
                     </form>
                     <section className='character-cards'>
-                        {characters.map((character) => (
+                        {filteredCharacters.map((character) => (
                             <CharacterCardSmall
                                 key={character.id}
                                 name={character.name}
