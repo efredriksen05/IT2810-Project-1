@@ -14,71 +14,99 @@ type Character = {
     image: string;
 };
 
-const filters = [
-    {title: 'Gender', options: ['Female', 'Male', 'Unknown'] },
-    {title: 'Species', options: ['Human', 'Aileen', 'Unknown']},
-    {title: 'Status', options: ['Alive', 'Dead', 'Unknown']}
+type FilterCategory = "gender" | "species" | "status";
+
+const filters: { title: string, key: FilterCategory, options: string[] }[] = [
+    { title: 'Gender', key: 'gender', options: ['Female', 'Male', 'Unknown'] },
+    { title: 'Species', key: 'species', options: ['Human', 'Alien', 'Unknown'] },
+    { title: 'Status', key: 'status', options: ['Alive', 'Dead', 'Unknown'] }
 ];
 
-export default function CharactersPage(){
+export default function CharactersPage() {
 
     const [characters, setCharacters] = useState<Character[]>([]);
     const [searchQuery, setsearchQuery] = useState("");
-    
+    const [selectedFilters, setSelectedFilters] = useState<Record<FilterCategory, string[]>>({
+        gender: [],
+        species: [],
+        status: []
+    });
+
     useEffect(() => {
-        async function fetchCharacters(){
-            try{
+        async function fetchCharacters() {
+            try {
                 const response = await fetch("https://rickandmortyapi.com/api/character");
-    
+
                 if (!response.ok) {
                     throw new Error(`Could not fetch characters: ${response.status}`)
                 }
-    
+
                 const data = await response.json();
                 setCharacters(data.results);
-            } 
-            catch(error) {
+            }
+            catch (error) {
                 console.error(error);
             }
         }
         fetchCharacters()
     }, [])
 
-    const filteredCharacters = characters.filter((character) => character.name.toLowerCase().includes(searchQuery.toLowerCase()));
+    const filteredCharacters = characters.filter((character) => {
+        const matchesSearch = character.name.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesFilters = filters.every((filter) => {
+            const selectedOptions = selectedFilters[filter.key];
+        
+            if (selectedOptions.length === 0) {
+                return true;
+            }
 
-    return(
-            <main className="content">
-                <section className='search-area' aria-label='Characters'>
-                    <form className="searchbar">
-                        <input type="search" id='character-search' name='search' className="searchfield" placeholder="Enter character name..." value={searchQuery} onChange={(event) => setsearchQuery(event.target.value)}/>
-                        <button type="submit" className="search-button">
-                            <img src={SearchIcon} alt="" className='search-icon'/>
-                        </button>
-                    </form>
-                    <section className='character-cards'>
-                        {filteredCharacters.map((character) => (
-                            <CharacterCardSmall
-                                key={character.id}
-                                name={character.name}
-                                image={character.image}
-                            />
+            return selectedOptions.includes(character[filter.key].toLowerCase());
+        });
+
+        return matchesSearch && matchesFilters;
+    });
+
+function handleFilterChange(category: FilterCategory, value: string, checked: boolean) {
+    setSelectedFilters((previousFilters) => ({
+        ...previousFilters,
+        [category]: checked
+            ? [...previousFilters[category], value]
+            : previousFilters[category].filter((selectedValue) => selectedValue !== value)
+    }));
+}
+return (
+    <main className="content">
+        <section className='search-area' aria-label='Characters'>
+            <form className="searchbar">
+                <input type="search" id='character-search' name='search' className="searchfield" placeholder="Enter character name..." value={searchQuery} onChange={(event) => setsearchQuery(event.target.value)} />
+                <button type="submit" className="search-button">
+                    <img src={SearchIcon} alt="" className='search-icon' />
+                </button>
+            </form>
+            <section className='character-cards'>
+                {filteredCharacters.map((character) => (
+                    <CharacterCardSmall
+                        key={character.id}
+                        name={character.name}
+                        image={character.image}
+                    />
+                ))}
+            </section>
+        </section>
+        <div className='filter-area' aria-label='Filters'>
+            <aside className='filter-group'>
+                {filters.map((filter) => (
+                    <fieldset key={filter.title} className='filter-group'>
+                        <legend>{filter.title}</legend>
+                        {filter.options.map((option) => (
+                            <label key={option} className='checkbox-option'>
+                                <input type="checkbox" name={filter.key} value={option.toLowerCase()} checked={selectedFilters[filter.key].includes(option.toLowerCase())} onChange={(event) => handleFilterChange(filter.key, event.target.value, event.target.checked)}/> {option}
+                            </label>
                         ))}
-                    </section>
-                </section>
-                <div className='filter-area' aria-label='Filters'>
-                    <aside className='filter-group'>
-                        {filters.map((filter) => (
-                            <fieldset key={filter.title} className='filter-group'>
-                                <legend>{filter.title}</legend>
-                                {filter.options.map((option) => (
-                                    <label key={option} className='checkbox-option'>
-                                        <input type="checkbox" name={filter.title.toLowerCase()} value={option.toLowerCase()}/> {option}
-                                    </label>
-                                ))}
-                            </fieldset>
-                        ))}
-                    </aside>
-                </div>
-            </main>
-    )
+                    </fieldset>
+                ))}
+            </aside>
+        </div>
+    </main>
+)
 }
