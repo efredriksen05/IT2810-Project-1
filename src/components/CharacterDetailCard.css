@@ -24,8 +24,12 @@
   border-radius: 1.5rem;
 }
 
-.detail-info {
-  flex: 1;
+.detail-info p {
+  font-weight: 400;
+}
+
+.detail-info strong {
+  font-weight: 800;
 }
 
 .detail-info h2 {
@@ -43,6 +47,8 @@
   justify-content: center;
 
   width: 45%;
+  margin-left: auto;
+  transform: translateX(0.5rem);
 }
 
 .detail-card-shape {
