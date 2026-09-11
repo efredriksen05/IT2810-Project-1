@@ -24,7 +24,7 @@ export default function CharacterDetailCard({ character, onClose, onPrevious, on
 
   const [episodes, setEpisodes] = useState<Episode[]>([]);
 
-  useEffect(() => {
+  useEffect(() => { /* AI was used to create this piece of code */
     async function fetchEpisodes() {
       try {
         const episodeData = await Promise.all(
@@ -38,14 +38,12 @@ export default function CharacterDetailCard({ character, onClose, onPrevious, on
             return response.json();
           })
         );
-
         setEpisodes(episodeData);
       }
       catch (error) {
         console.error(error);
       }
     }
-
     fetchEpisodes();
   }, [character])
 

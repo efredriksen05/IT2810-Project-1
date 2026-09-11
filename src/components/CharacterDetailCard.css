@@ -111,7 +111,7 @@
 .detail-episodes ul {
   max-height: 10rem;
   margin: 0;
-  padding-left: 1.0rem;
+  padding-left: 1rem;
   overflow-y: auto;
   list-style: none;
 }
@@ -186,7 +186,7 @@
   .detail-image-frame {
     width: 85%;
     margin: 0 auto;
-    padding: 2.0rem;
+    padding: 2rem;
     box-sizing: border-box;
     transform: none;
     aspect-ratio: 1 / 1;
