@@ -145,6 +145,28 @@
   height: 3rem;
 }
 
+.detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-favorite-button {
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.detail-star {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  filter: brightness(0) invert(1);
+}
+
 @media (max-width: 600px) {
   .detail-overlay {
     padding: 1rem;
@@ -200,7 +222,8 @@
     font-size: 1rem;
   }
 
-  .previous-button, .next-button {
+  .previous-button,
+  .next-button {
     padding: 0;
   }
 

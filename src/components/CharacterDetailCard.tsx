@@ -1,11 +1,12 @@
 import "./CharacterDetailCard.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"
 
 import type { Character } from "../types/Character";
 import DetailCardShape from '../assets/detail-card-shape.svg'
 import ArrowLeft from '../assets/arrow-left.svg'
 import ArrowRight from '../assets/arrow-right.svg'
 import X from '../assets/X.svg'
+import Star from '../assets/star.svg'
 
 type CharacterDetailCardProps = {
   character: Character;
@@ -24,7 +25,7 @@ export default function CharacterDetailCard({ character, onClose, onPrevious, on
 
   const [episodes, setEpisodes] = useState<Episode[]>([]);
 
-  // AI was used to create this piece of code (the useEffect function).
+  // AI was used to create this useEffect function.
   useEffect(() => {
     async function fetchEpisodes() {
       try {
@@ -48,12 +49,7 @@ export default function CharacterDetailCard({ character, onClose, onPrevious, on
 
   return (
     <div className='detail-overlay'>
-      <button
-        type='button'
-        className='previous-button'
-        onClick={onPrevious}
-        aria-label='Previous character'
-      >
+      <button type='button' className='previous-button' onClick={onPrevious} aria-label='Previous character'>
         <img src={ArrowLeft} alt="" className='navigation-arrow' />
       </button>
 
@@ -63,7 +59,13 @@ export default function CharacterDetailCard({ character, onClose, onPrevious, on
         </button>
 
         <div className='detail-info'>
-          <h2>{character.name}</h2>
+          <div className="detail-heading">
+            <h2>{character.name}</h2>
+            <button type='button' className='detail-favorite-button' aria-label={`Add ${character.name} to favorites`}>
+              <img src={Star} alt="" className='detail-star' />
+            </button>
+          </div>
+
           <div className='character-facts'>
             <p><strong>Gender:</strong> {character.gender}</p>
             <p><strong>Origin:</strong> {character.origin.name}</p>
@@ -73,7 +75,6 @@ export default function CharacterDetailCard({ character, onClose, onPrevious, on
 
           <div className='detail-episodes'>
             <h3>Episodes</h3>
-
             <ul>
               {episodes.map((episode) => (
                 <li key={episode.id}>
@@ -86,21 +87,11 @@ export default function CharacterDetailCard({ character, onClose, onPrevious, on
 
         <div className='detail-image-frame'>
           <img src={DetailCardShape} alt="" className='detail-card-shape' />
-
-          <img
-            src={character.image}
-            alt={character.name}
-            className='detail-character-image'
-          />
+          <img src={character.image} alt={character.name} className='detail-character-image' />
         </div>
       </article>
 
-      <button
-        type='button'
-        className='next-button'
-        onClick={onNext}
-        aria-label='Next character'
-      >
+      <button type='button' className='next-button' onClick={onNext} aria-label='Next character'>
         <img src={ArrowRight} alt="" className='navigation-arrow' />
       </button>
     </div>
