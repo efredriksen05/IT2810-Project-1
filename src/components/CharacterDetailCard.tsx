@@ -1,4 +1,6 @@
 import "./CharacterDetailCard.css";
+import { useEffect, useState } from "react";
+
 import type { Character } from "../types/Character";
 import DetailCardShape from '../assets/detail-card-shape.svg'
 
@@ -7,7 +9,41 @@ type CharacterDetailCardProps = {
   onClose: () => void;
 }
 
+type Episode = {
+  id: number;
+  name: string;
+  episode: string;
+}
+
 export default function CharacterDetailCard({ character, onClose }: CharacterDetailCardProps) {
+
+  const [episodes, setEpisodes] = useState<Episode[]>([]);
+
+  useEffect(() => {
+    async function fetchEpisodes() {
+      try {
+        const episodeData = await Promise.all(
+          character.episode.map(async (episodeUrl) => {
+            const response = await fetch(episodeUrl);
+
+            if (!response.ok) {
+              throw new Error(`Could not fetch episode: ${response.status}`)
+            }
+
+            return response.json();
+          })
+        );
+
+        setEpisodes(episodeData);
+      }
+      catch (error) {
+        console.error(error);
+      }
+    }
+
+    fetchEpisodes();
+  }, [character])
+
   return (
     <div className='detail-overlay'>
       <article className='detail-card'>
@@ -19,6 +55,18 @@ export default function CharacterDetailCard({ character, onClose }: CharacterDet
           <p><strong>Species:</strong> {character.species}</p>
           <p><strong>Origin:</strong> {character.origin.name}</p>
           <p><strong>Status:</strong> {character.status}</p>
+
+          <div className='detail-episodes'>
+            <h3>Episodes</h3>
+
+            <ul>
+              {episodes.map((episode) => (
+                <li key={episode.id}>
+                  {episode.episode} - {episode.name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className='detail-image-frame'>
