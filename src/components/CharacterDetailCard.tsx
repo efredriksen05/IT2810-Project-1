@@ -61,16 +61,18 @@ export default function CharacterDetailCard({ character, onClose, onPrevious, on
       </button>
 
       <article className='detail-card'>
-        <button type='button' className='close-button' onClick={onClose}>
+        <button type='button' className='close-button' onClick={onClose} aria-label='Close character details'>
           <img src={X} alt="" />
         </button>
 
         <div className='detail-info'>
           <h2>{character.name}</h2>
-          <p><strong>Gender:</strong> {character.gender}</p>
-          <p><strong>Species:</strong> {character.species}</p>
-          <p><strong>Origin:</strong> {character.origin.name}</p>
-          <p><strong>Status:</strong> {character.status}</p>
+          <div className='character-facts'>
+            <p><strong>Gender:</strong> {character.gender}</p>
+            <p><strong>Origin:</strong> {character.origin.name}</p>
+            <p><strong>Species:</strong> {character.species}</p>
+            <p><strong>Status:</strong> {character.status}</p>
+          </div>
 
           <div className='detail-episodes'>
             <h3>Episodes</h3>
