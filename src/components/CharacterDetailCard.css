@@ -60,6 +60,9 @@
   width: 45%;
   margin-left: auto;
   transform: translateX(0.5rem);
+
+  aspect-ratio: 1 / 0.93;
+  align-self: center;
 }
 
 .detail-card-shape {
@@ -181,8 +184,8 @@
   }
 
   .detail-image-frame {
-    width: 100%;
-    margin: 0;
+    width: 85%;
+    margin: 0 auto;
     padding: 2.0rem;
     box-sizing: border-box;
     transform: none;
@@ -197,16 +200,20 @@
     font-size: 1rem;
   }
 
+  .previous-button, .next-button {
+    padding: 0;
+  }
+
   .previous-button {
-    left: 0.25rem;
+    left: 1.2rem;
   }
 
   .next-button {
-    right: 0.25rem;
+    right: 1.2rem;
   }
 
   .navigation-arrow {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
   }
 }
