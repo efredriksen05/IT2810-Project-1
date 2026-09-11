@@ -31,6 +31,7 @@ export default function CharactersPage() {
         species: [],
         status: []
     });
+    const [favoriteCharacterIds, setFavoriteCharacterIds] = useState<number[]>([]);
 
     useEffect(() => {
         async function fetchCharacters() {
@@ -55,7 +56,7 @@ export default function CharactersPage() {
         const matchesSearch = character.name.toLowerCase().includes(searchQuery.toLowerCase());
         const matchesFilters = filters.every((filter) => {
             const selectedOptions = selectedFilters[filter.key];
-        
+
             if (selectedOptions.length === 0) {
                 return true;
             }
@@ -66,47 +67,57 @@ export default function CharactersPage() {
         return matchesSearch && matchesFilters;
     });
 
-function handleFilterChange(category: FilterCategory, value: string, checked: boolean) {
-    setSelectedFilters((previousFilters) => ({
-        ...previousFilters,
-        [category]: checked
-            ? [...previousFilters[category], value]
-            : previousFilters[category].filter((selectedValue) => selectedValue !== value)
-    }));
-}
-return (
-    <main className="content">
-        <section className='search-area' aria-label='Characters'>
-            <form className="searchbar">
-                <input type="search" id='character-search' name='search' className="searchfield" placeholder="Enter character name..." value={searchQuery} onChange={(event) => setsearchQuery(event.target.value)} />
-                <button type="submit" className="search-button">
-                    <img src={SearchIcon} alt="" className='search-icon' />
-                </button>
-            </form>
-            <section className='character-cards'>
-                {filteredCharacters.map((character) => (
-                    <CharacterCardSmall
-                        key={character.id}
-                        name={character.name}
-                        image={character.image}
-                    />
-                ))}
+    function handleFilterChange(category: FilterCategory, value: string, checked: boolean) {
+        setSelectedFilters((previousFilters) => ({
+            ...previousFilters,
+            [category]: checked
+                ? [...previousFilters[category], value]
+                : previousFilters[category].filter((selectedValue) => selectedValue !== value)
+        }));
+    }
+
+    function handleToggleFavorite(characterId: number) {
+        setFavoriteCharacterIds((previousFavorites) => previousFavorites.includes(characterId)
+                ? previousFavorites.filter((id) => id !== characterId)
+                : [...previousFavorites, characterId]
+        );
+    }
+
+    return (
+        <main className="content">
+            <section className='search-area' aria-label='Characters'>
+                <form className="searchbar" onSubmit={(event) => event.preventDefault()}>
+                    <input type="search" id='character-search' name='search' className="searchfield" placeholder="Enter character name..." value={searchQuery} onChange={(event) => setsearchQuery(event.target.value)} />
+                    <button type="submit" className="search-button">
+                        <img src={SearchIcon} alt="" className='search-icon' />
+                    </button>
+                </form>
+                <section className='character-cards'>
+                    {filteredCharacters.map((character) => (
+                        <CharacterCardSmall
+                            key={character.id}
+                            name={character.name}
+                            image={character.image}
+                            isFavorite={favoriteCharacterIds.includes(character.id)}
+                            onToggleFavorite={() => handleToggleFavorite(character.id)}
+                        />
+                    ))}
+                </section>
             </section>
-        </section>
-        <div className='filter-area' aria-label='Filters'>
-            <aside className='filter-group'>
-                {filters.map((filter) => (
-                    <fieldset key={filter.title} className='filter-group'>
-                        <legend>{filter.title}</legend>
-                        {filter.options.map((option) => (
-                            <label key={option} className='checkbox-option'>
-                                <input type="checkbox" name={filter.key} value={option.toLowerCase()} checked={selectedFilters[filter.key].includes(option.toLowerCase())} onChange={(event) => handleFilterChange(filter.key, event.target.value, event.target.checked)}/> {option}
-                            </label>
-                        ))}
-                    </fieldset>
-                ))}
-            </aside>
-        </div>
-    </main>
-)
+            <div className='filter-area' aria-label='Filters'>
+                <aside className='filter-group'>
+                    {filters.map((filter) => (
+                        <fieldset key={filter.title} className='filter-group'>
+                            <legend>{filter.title}</legend>
+                            {filter.options.map((option) => (
+                                <label key={option} className='checkbox-option'>
+                                    <input type="checkbox" name={filter.key} value={option.toLowerCase()} checked={selectedFilters[filter.key].includes(option.toLowerCase())} onChange={(event) => handleFilterChange(filter.key, event.target.value, event.target.checked)} /> {option}
+                                </label>
+                            ))}
+                        </fieldset>
+                    ))}
+                </aside>
+            </div>
+        </main>
+    )
 }
