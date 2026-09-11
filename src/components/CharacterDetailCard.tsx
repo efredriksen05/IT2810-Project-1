@@ -3,10 +3,15 @@ import { useEffect, useState } from "react";
 
 import type { Character } from "../types/Character";
 import DetailCardShape from '../assets/detail-card-shape.svg'
+import ArrowLeft from '../assets/arrow-left.svg'
+import ArrowRight from '../assets/arrow-right.svg'
+import X from '../assets/X.svg'
 
 type CharacterDetailCardProps = {
   character: Character;
   onClose: () => void;
+  onPrevious: () => void;
+  onNext: () => void;
 }
 
 type Episode = {
@@ -15,7 +20,7 @@ type Episode = {
   episode: string;
 }
 
-export default function CharacterDetailCard({ character, onClose }: CharacterDetailCardProps) {
+export default function CharacterDetailCard({ character, onClose, onPrevious, onNext }: CharacterDetailCardProps) {
 
   const [episodes, setEpisodes] = useState<Episode[]>([]);
 
@@ -46,8 +51,19 @@ export default function CharacterDetailCard({ character, onClose }: CharacterDet
 
   return (
     <div className='detail-overlay'>
+      <button
+        type='button'
+        className='previous-button'
+        onClick={onPrevious}
+        aria-label='Previous character'
+      >
+        <img src={ArrowLeft} alt="" className='navigation-arrow' />
+      </button>
+
       <article className='detail-card'>
-        <button type='button' className='close-button' onClick={onClose}>x</button>
+        <button type='button' className='close-button' onClick={onClose}>
+          <img src={X} alt="" />
+        </button>
 
         <div className='detail-info'>
           <h2>{character.name}</h2>
@@ -79,6 +95,15 @@ export default function CharacterDetailCard({ character, onClose }: CharacterDet
           />
         </div>
       </article>
+
+      <button
+        type='button'
+        className='next-button'
+        onClick={onNext}
+        aria-label='Next character'
+      >
+        <img src={ArrowRight} alt="" className='navigation-arrow' />
+      </button>
     </div>
   )
 }

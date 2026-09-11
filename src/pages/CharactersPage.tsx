@@ -37,6 +37,32 @@ export default function CharactersPage(){
         fetchCharacters()
     }, [])
 
+    function showPreviousCharacter(){
+        if (!selectedCharacter) return;
+
+        const currentIndex = characters.findIndex(
+            (character) => character.id === selectedCharacter.id
+        );
+
+        const previousIndex =
+            currentIndex === 0 ? characters.length - 1 : currentIndex - 1;
+ 
+        setSelectedCharacter(characters[previousIndex]);
+    }
+
+    function showNextCharacter(){
+        if (!selectedCharacter) return;
+
+        const currentIndex = characters.findIndex(
+            (character) => character.id === selectedCharacter.id
+        );
+
+        const nextIndex =
+            currentIndex === characters.length - 1 ? 0 : currentIndex + 1;
+
+        setSelectedCharacter(characters[nextIndex]);
+    }
+
     return(
             <main className="content">
                 <section className='search-area' aria-label='Characters'>
@@ -75,6 +101,8 @@ export default function CharactersPage(){
                     <CharacterDetailCard
                         character={selectedCharacter}
                         onClose={() => setSelectedCharacter(null)}
+                        onPrevious={showPreviousCharacter}
+                        onNext={showNextCharacter}
                     />
                 )}
             </main>
