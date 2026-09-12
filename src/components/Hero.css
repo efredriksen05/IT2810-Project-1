@@ -11,7 +11,7 @@
   border-radius: 0 0 50% 50% / 0 0 10% 10%;
 }
 
-.content {
+.hero-content {
   width: 360px;
 }
 
@@ -20,13 +20,13 @@
   height: auto;
 }
 
-.description {
+.hero-description {
   margin: 25px 0 35px;
   font-size: 16px;
   line-height: 1.3;
 }
 
-.hero_button {
+.hero-button {
   width: 100%;
   padding: 15px;
   display: block;
@@ -38,7 +38,7 @@
   font-size: 18px;
 }
 
-.characters {
+.hero-characters {
   width: 480px;
   height: auto;
 }
@@ -51,7 +51,7 @@
     border-radius: 0 0 50% 50% / 0 0 4% 4%;
   }
 
-  .content {
+  .hero-content {
     width: 100%;
     max-width: 310px;
     margin: 70px auto 0;
@@ -61,16 +61,16 @@
     width: 100%;
   }
 
-  .description {
+  .hero-description {
     margin: 30px 5px 40px;
     font-size: 16px;
   }
 
-  .hero_button {
+  .hero-button {
     width: 100%;
   }
 
-  .characters {
+  .hero-characters {
     display: none;
   }
 }
