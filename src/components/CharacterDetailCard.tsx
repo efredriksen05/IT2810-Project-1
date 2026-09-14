@@ -1,0 +1,99 @@
+import "./CharacterDetailCard.css";
+import { useEffect, useState } from "react"
+
+import type { Character } from "../types/Character";
+import DetailCardShape from '../assets/detail-card-shape.svg'
+import ArrowLeft from '../assets/arrow-left.svg'
+import ArrowRight from '../assets/arrow-right.svg'
+import X from '../assets/X.svg'
+import Star from '../assets/star.svg'
+
+type CharacterDetailCardProps = {
+  character: Character;
+  onClose: () => void;
+  onPrevious: () => void;
+  onNext: () => void;
+}
+
+type Episode = {
+  id: number;
+  name: string;
+  episode: string;
+}
+
+export default function CharacterDetailCard({ character, onClose, onPrevious, onNext }: CharacterDetailCardProps) {
+
+  const [episodes, setEpisodes] = useState<Episode[]>([]);
+
+  // AI was used to create this useEffect function.
+  useEffect(() => {
+    async function fetchEpisodes() {
+      try {
+        const episodeData = await Promise.all(
+          character.episode.map(async (episodeUrl) => {
+            const response = await fetch(episodeUrl);
+            if (!response.ok) {
+              throw new Error(`Could not fetch episode: ${response.status}`)
+            }
+            return response.json();
+          })
+        );
+        setEpisodes(episodeData);
+      }
+      catch (error) {
+        console.error(error);
+      }
+    }
+    fetchEpisodes();
+  }, [character])
+
+  return (
+    <div className='detail-overlay'>
+      <button type='button' className='previous-button' onClick={onPrevious} aria-label='Previous character'>
+        <img src={ArrowLeft} alt="" className='navigation-arrow' />
+      </button>
+
+      <article className='detail-card'>
+        <button type='button' className='close-button' onClick={onClose} aria-label='Close character details'>
+          <img src={X} alt="" />
+        </button>
+
+        <div className='detail-info'>
+          <div className="detail-heading">
+            <h2>{character.name}</h2>
+            <button type='button' className='detail-favorite-button' aria-label={`Add ${character.name} to favorites`}>
+              <img src={Star} alt="" className='detail-star' />
+            </button>
+          </div>
+
+          <div className='character-facts'>
+            <p><strong>Gender:</strong> {character.gender}</p>
+            <p><strong>Origin:</strong> {character.origin.name}</p>
+            <p><strong>Species:</strong> {character.species}</p>
+            <p><strong>Status:</strong> {character.status}</p>
+          </div>
+
+          <div className='detail-episodes'>
+            <h3>Episodes</h3>
+            <ul>
+              {episodes.map((episode) => (
+                <li key={episode.id}>
+                  {episode.episode} - {episode.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className='detail-image-frame'>
+          <img src={DetailCardShape} alt="" className='detail-card-shape' />
+          <img src={character.image} alt={character.name} className='detail-character-image' />
+        </div>
+      </article>
+
+      <button type='button' className='next-button' onClick={onNext} aria-label='Next character'>
+        <img src={ArrowRight} alt="" className='navigation-arrow' />
+      </button>
+    </div>
+  )
+}
