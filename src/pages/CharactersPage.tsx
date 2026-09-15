@@ -180,6 +180,8 @@ export default function CharactersPage() {
                     onClose={() => setSelectedCharacter(null)}
                     onPrevious={showPreviousCharacter}
                     onNext={showNextCharacter}
+                    isFavorite={favoriteCharacterIds.includes(selectedCharacter.id)}
+                    onToggleFavorite={() => handleToggleFavorite(selectedCharacter.id)}
                 />
             )}
         </main>
