@@ -2,17 +2,10 @@ import './CharactersPage.css'
 
 import { useEffect, useState } from "react";
 import CharacterCardSmall from "../components/CharacterCardSmall";
+import CharacterDetailCard from "../components/CharacterDetailCard";
 import SearchIcon from "../assets/search.svg"
 
-type Character = {
-    id: number;
-    name: string;
-    species: string;
-    status: string;
-    gender: string;
-    origin: string;
-    image: string;
-};
+import type { Character } from "../types/Character";
 
 type FilterCategory = "gender" | "species" | "status";
 
@@ -25,6 +18,7 @@ const filters: { title: string, key: FilterCategory, options: string[] }[] = [
 export default function CharactersPage() {
 
     const [characters, setCharacters] = useState<Character[]>([]);
+    const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
     const [searchQuery, setsearchQuery] = useState("");
     const [selectedFilters, setSelectedFilters] = useState<Record<FilterCategory, string[]>>({
         gender: [],
@@ -77,10 +71,41 @@ export default function CharactersPage() {
     }
 
     function handleToggleFavorite(characterId: number) {
-        setFavoriteCharacterIds((previousFavorites) => previousFavorites.includes(characterId)
+        setFavoriteCharacterIds((previousFavorites) =>
+            previousFavorites.includes(characterId)
                 ? previousFavorites.filter((id) => id !== characterId)
                 : [...previousFavorites, characterId]
         );
+    }
+
+    function showPreviousCharacter() {
+        if (!selectedCharacter) return;
+
+        const currentIndex = filteredCharacters.findIndex(
+            (character) => character.id === selectedCharacter.id
+        );
+
+        if (currentIndex === -1) return;
+
+        const previousIndex =
+            currentIndex === 0 ? filteredCharacters.length - 1 : currentIndex - 1;
+
+        setSelectedCharacter(filteredCharacters[previousIndex]);
+    }
+
+    function showNextCharacter() {
+        if (!selectedCharacter) return;
+
+        const currentIndex = filteredCharacters.findIndex(
+            (character) => character.id === selectedCharacter.id
+        );
+
+        if (currentIndex === -1) return;
+
+        const nextIndex =
+            currentIndex === filteredCharacters.length - 1 ? 0 : currentIndex + 1;
+
+        setSelectedCharacter(filteredCharacters[nextIndex]);
     }
 
     return (
@@ -100,6 +125,7 @@ export default function CharactersPage() {
                             image={character.image}
                             isFavorite={favoriteCharacterIds.includes(character.id)}
                             onToggleFavorite={() => handleToggleFavorite(character.id)}
+                            onDetails={() => setSelectedCharacter(character)}
                         />
                     ))}
                 </section>
@@ -118,6 +144,14 @@ export default function CharactersPage() {
                     ))}
                 </aside>
             </div>
+            {selectedCharacter && (
+                <CharacterDetailCard
+                    character={selectedCharacter}
+                    onClose={() => setSelectedCharacter(null)}
+                    onPrevious={showPreviousCharacter}
+                    onNext={showNextCharacter}
+                />
+            )}
         </main>
     )
 }
