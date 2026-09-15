@@ -13,6 +13,8 @@ type CharacterDetailCardProps = {
   onClose: () => void;
   onPrevious: () => void;
   onNext: () => void;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
 }
 
 type Episode = {
@@ -21,7 +23,7 @@ type Episode = {
   episode: string;
 }
 
-export default function CharacterDetailCard({ character, onClose, onPrevious, onNext }: CharacterDetailCardProps) {
+export default function CharacterDetailCard({ character, onClose, onPrevious, onNext, isFavorite, onToggleFavorite }: CharacterDetailCardProps) {
 
   const [episodes, setEpisodes] = useState<Episode[]>([]);
 
@@ -61,8 +63,21 @@ export default function CharacterDetailCard({ character, onClose, onPrevious, on
         <div className='detail-info'>
           <div className="detail-heading">
             <h2>{character.name}</h2>
-            <button type='button' className='detail-favorite-button' aria-label={`Add ${character.name} to favorites`}>
-              <img src={Star} alt="" className='detail-star' />
+            <button
+              type='button'
+              className='detail-favorite-button'
+              onClick={onToggleFavorite}
+              aria-label={
+                isFavorite
+                  ? `Remove ${character.name} from favorites`
+                  : `Add ${character.name} to favorites`
+              }
+            >
+              <img
+                src={Star}
+                alt=""
+                className={`detail-star ${isFavorite ? 'detail-star-favorite' : ''}`}
+              />
             </button>
           </div>
 

@@ -20,12 +20,42 @@ export default function CharactersPage() {
     const [characters, setCharacters] = useState<Character[]>([]);
     const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
     const [searchQuery, setsearchQuery] = useState("");
-    const [selectedFilters, setSelectedFilters] = useState<Record<FilterCategory, string[]>>({
-        gender: [],
-        species: [],
-        status: []
+    const [selectedFilters, setSelectedFilters] = useState<Record<FilterCategory, string[]>>(() => {
+        const storedFilters = sessionStorage.getItem("selectedFilters");
+
+        if (storedFilters) {
+            return JSON.parse(storedFilters);
+        }
+
+        return {
+            gender: [],
+            species: [],
+            status: []
+        };
     });
-    const [favoriteCharacterIds, setFavoriteCharacterIds] = useState<number[]>([]);
+    const [favoriteCharacterIds, setFavoriteCharacterIds] = useState<number[]>(() => {
+        const storedFavorites = localStorage.getItem("favoriteCharacterIds");
+
+        if (storedFavorites) {
+            return JSON.parse(storedFavorites);
+        }
+
+        return [];
+    });
+
+    useEffect(() => {
+        sessionStorage.setItem(
+            "selectedFilters",
+            JSON.stringify(selectedFilters)
+        );
+    }, [selectedFilters]);
+
+    useEffect(() => {
+        localStorage.setItem(
+            "favoriteCharacterIds",
+            JSON.stringify(favoriteCharacterIds)
+        );
+    }, [favoriteCharacterIds]);
 
     useEffect(() => {
         async function fetchCharacters() {
@@ -150,6 +180,8 @@ export default function CharactersPage() {
                     onClose={() => setSelectedCharacter(null)}
                     onPrevious={showPreviousCharacter}
                     onNext={showNextCharacter}
+                    isFavorite={favoriteCharacterIds.includes(selectedCharacter.id)}
+                    onToggleFavorite={() => handleToggleFavorite(selectedCharacter.id)}
                 />
             )}
         </main>
