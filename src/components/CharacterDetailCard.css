@@ -20,7 +20,7 @@
   padding: 3rem;
 
   color: white;
-  background-color: #5A7D0D;
+  background-color: #5a7d0d;
   border-radius: 1.5rem;
 }
 
@@ -168,7 +168,8 @@
 }
 
 .detail-star-favorite {
-  filter: brightness(0) saturate(100%) invert(84%) sepia(85%) saturate(829%) hue-rotate(359deg) brightness(105%) contrast(104%);
+  filter: brightness(0) saturate(100%) invert(84%) sepia(85%) saturate(829%)
+    hue-rotate(359deg) brightness(105%) contrast(104%);
 }
 
 @media (max-width: 600px) {

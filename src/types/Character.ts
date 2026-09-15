@@ -7,7 +7,7 @@ export type Character = {
   origin: {
     name: string;
     url: string;
-  }
+  };
   image: string;
   episode: string[];
-}
+};
