@@ -1,6 +1,6 @@
 import SearchIcon from "../assets/search.svg";
 
-//use props to send the values to CharactersPage
+//Values recived from CharactersPage as props
 type SearchBarProps = {
   searchQuery: string;
   onSearchChange: (value: string) => void;
@@ -21,8 +21,8 @@ export default function Searchbar({
         value={searchQuery}
         onChange={(event) => onSearchChange(event.target.value)}
       />
-      <button type="submit" className="search-button">
-        <img src={SearchIcon} alt="search-icon" className="search-icon" />
+      <button type="submit" className="search-button" aria-label="Search">
+        <img src={SearchIcon} alt="" className="search-icon" />
       </button>
     </form>
   );
