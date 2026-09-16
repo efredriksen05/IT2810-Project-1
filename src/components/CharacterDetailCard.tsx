@@ -1,5 +1,5 @@
 import "./CharacterDetailCard.css";
-import { useEffect, useState } from "react";
+import { useQuery } from '@tanstack/react-query'
 
 import type { Character } from "../types/Character";
 import DetailCardShape from "../assets/detail-card-shape.svg";
@@ -23,6 +23,25 @@ type Episode = {
   episode: string;
 };
 
+// AI was used to create the fetchEpisodes function
+async function fetchEpisodes(character: Character): Promise<Episode[]> {
+  const episodeIds = character.episode
+    .map((episodeUrl) => episodeUrl.split('/').pop())
+    .join(',');
+
+  const response = await fetch(
+    `https://rickandmortyapi.com/api/episode/${episodeIds}`
+  );
+
+  if (!response.ok) {
+    throw new Error(`Could not fetch episodes: ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  return Array.isArray(data) ? data : [data];
+}
+
 export default function CharacterDetailCard({
   character,
   onClose,
@@ -31,28 +50,11 @@ export default function CharacterDetailCard({
   isFavorite,
   onToggleFavorite,
 }: CharacterDetailCardProps) {
-  const [episodes, setEpisodes] = useState<Episode[]>([]);
-
-  // AI was used to create this useEffect function.
-  useEffect(() => {
-    async function fetchEpisodes() {
-      try {
-        const episodeData = await Promise.all(
-          character.episode.map(async (episodeUrl) => {
-            const response = await fetch(episodeUrl);
-            if (!response.ok) {
-              throw new Error(`Could not fetch episode: ${response.status}`);
-            }
-            return response.json();
-          }),
-        );
-        setEpisodes(episodeData);
-      } catch (error) {
-        console.error(error);
-      }
-    }
-    fetchEpisodes();
-  }, [character]);
+  
+  const { data: episodes = [] } = useQuery({
+    queryKey: ['episodes', character.id],
+    queryFn: () => fetchEpisodes(character)
+  });
 
   return (
     <div className="detail-overlay">
