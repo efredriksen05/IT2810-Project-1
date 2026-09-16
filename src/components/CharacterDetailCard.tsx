@@ -55,7 +55,7 @@ export default function CharacterDetailCard({
   }, [character]);
 
   return (
-    <div className="detail-overlay">
+    <div className="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="character-detail-title">
       <button
         type="button"
         className="previous-button"
@@ -77,23 +77,7 @@ export default function CharacterDetailCard({
 
         <div className="detail-info">
           <div className="detail-heading">
-            <h2>{character.name}</h2>
-            <button
-              type="button"
-              className="detail-favorite-button"
-              onClick={onToggleFavorite}
-              aria-label={
-                isFavorite
-                  ? `Remove ${character.name} from favorites`
-                  : `Add ${character.name} to favorites`
-              }
-            >
-              <img
-                src={Star}
-                alt=""
-                className={`detail-star ${isFavorite ? "detail-star-favorite" : ""}`}
-              />
-            </button>
+            <h2 id="character-detail-title">{character.name}</h2>
           </div>
 
           <div className="character-facts">
@@ -123,13 +107,34 @@ export default function CharacterDetailCard({
           </div>
         </div>
 
-        <div className="detail-image-frame">
-          <img src={DetailCardShape} alt="" className="detail-card-shape" />
-          <img
-            src={character.image}
-            alt={character.name}
-            className="detail-character-image"
-          />
+        <div className="detail-image-section">
+          <button
+            type="button"
+            className="detail-favorite-button"
+            onClick={onToggleFavorite}
+            aria-label={
+              isFavorite
+                ? `Remove ${character.name} from favorites`
+                : `Add ${character.name} to favorites`
+            }
+          >
+            <img
+              src={Star}
+              alt=""
+              className={`detail-star ${isFavorite ? "detail-star-favorite" : ""
+                }`}
+            />
+          </button>
+
+          <div className="detail-image-frame">
+            <img src={DetailCardShape} alt="" className="detail-card-shape" />
+
+            <img
+              src={character.image}
+              alt={character.name}
+              className="detail-character-image"
+            />
+          </div>
         </div>
       </article>
 
