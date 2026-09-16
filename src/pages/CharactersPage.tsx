@@ -16,6 +16,7 @@ const filters: { title: string; key: FilterCategory; options: string[] }[] = [
   { title: "Status", key: "status", options: ["Alive", "Dead", "Unknown"] },
 ];
 
+// AI was used to create the fetchCharacters function
 async function fetchCharacters(): Promise<Character[]> {
     const response = await fetch("https://rickandmortyapi.com/api/character");
 
