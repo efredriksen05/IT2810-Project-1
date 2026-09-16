@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import CharacterCardSmall from "../components/CharacterCardSmall";
 import CharacterDetailCard from "../components/CharacterDetailCard";
 import SearchIcon from "../assets/search.svg";
+import { useQuery } from '@tanstack/react-query';
 
 import type { Character } from "../types/Character";
 
@@ -15,8 +16,19 @@ const filters: { title: string; key: FilterCategory; options: string[] }[] = [
   { title: "Status", key: "status", options: ["Alive", "Dead", "Unknown"] },
 ];
 
+async function fetchCharacters(): Promise<Character[]> {
+    const response = await fetch("https://rickandmortyapi.com/api/character");
+
+    if (!response.ok) {
+        throw new Error(`Could not fetch characters: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.results;
+}
+
 export default function CharactersPage() {
-  const [characters, setCharacters] = useState<Character[]>([]);
+  const {data: characters = []} = useQuery({queryKey: ['characters'], queryFn: fetchCharacters});
   const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(
     null,
   );
@@ -58,26 +70,6 @@ export default function CharactersPage() {
       JSON.stringify(favoriteCharacterIds),
     );
   }, [favoriteCharacterIds]);
-
-  useEffect(() => {
-    async function fetchCharacters() {
-      try {
-        const response = await fetch(
-          "https://rickandmortyapi.com/api/character",
-        );
-
-        if (!response.ok) {
-          throw new Error(`Could not fetch characters: ${response.status}`);
-        }
-
-        const data = await response.json();
-        setCharacters(data.results);
-      } catch (error) {
-        console.error(error);
-      }
-    }
-    fetchCharacters();
-  }, []);
 
   const filteredCharacters = characters.filter((character) => {
     const matchesSearch = character.name
