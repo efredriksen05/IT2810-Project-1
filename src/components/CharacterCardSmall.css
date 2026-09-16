@@ -5,8 +5,9 @@
   align-items: center;
   justify-content: center;
 
-  width: 19rem;
+  width: min(100%, 19rem);
   height: 25.5rem;
+  box-sizing: border-box;
   border-radius: 1.5rem;
   background-color: #5a7d0d;
 }
@@ -28,7 +29,7 @@
 
 .card-shape {
   position: absolute;
-  width: 18rem;
+  width: calc(100% - 1rem);
   height: 23rem;
 }
 
@@ -48,11 +49,16 @@
   position: absolute;
   color: white;
   z-index: 1;
+  width: 100%;
+  padding: 0 1rem;
+  box-sizing: border-box;
 }
 
 .character-image {
-  width: 15rem;
-  height: 15rem;
+  width: min(100%, 15rem);
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: cover;
   border-radius: 1.5rem;
 }
 
@@ -70,6 +76,7 @@
   justify-content: center;
   max-width: inherit;
   padding-top: 0.5rem;
+  width: 100%;
 }
 
 .star {
@@ -87,8 +94,7 @@
 }
 
 .star-favorite {
-  filter: brightness(0) saturate(100%) invert(84%) sepia(85%) saturate(829%)
-    hue-rotate(359deg) brightness(105%) contrast(104%);
+  filter: brightness(0) saturate(100%) invert(84%) sepia(85%) saturate(829%) hue-rotate(359deg) brightness(105%) contrast(104%);
 }
 
 .details-button {
@@ -96,7 +102,7 @@
   color: black;
   border-radius: 1rem;
   border: none;
-  width: 12rem;
+  width: min(12rem, calc(100% - 3rem));
   height: 2rem;
 }
 
@@ -111,15 +117,17 @@
   }
 }
 
-p {
+.character-name {
+  margin: 0;
   padding-top: 1rem;
   padding-bottom: 1rem;
   font-weight: 800;
   font-size: 2rem;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 600px) {
-  p {
+  .character-name {
     padding: 0;
     font-weight: 800;
     font-size: 1.5rem;

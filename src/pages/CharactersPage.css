@@ -1,39 +1,63 @@
 .content {
   display: flex;
-  padding-top: 6rem;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: min(100%, 74rem);
+  margin: 0 auto;
+  padding: 6rem 1rem 2rem;
+  box-sizing: border-box;
 }
 
 .search-area {
-  max-width: 56rem;
+  order: 2;
+  flex: 1;
+  min-width: 0;
 }
 
 .filter-area {
-  display: none;
+  order: 1;
+  width: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+  border: 2px solid #3f3f3f;
+  border-radius: 1rem;
 }
 
 @media (min-width: 600px) {
+  .content {
+    flex-direction: row;
+    align-items: flex-start;
+    padding-inline: 2rem;
+  }
+
+  .search-area {
+    order: 1;
+  }
+
   .filter-area {
     display: block;
+    order: 2;
+    flex: 0 0 13rem;
     width: 13rem;
     height: fit-content;
     margin-right: 1rem;
-    border: 2px solid #3f3f3f;
-
-    border-radius: 1rem;
     padding: 2rem;
   }
 }
 
 .character-cards {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 2rem;
+}
+
+.character-cards>* {
+  justify-self: center;
 }
 
 .searchbar {
   display: flex;
-  width: min(95%, 80rem);
+  width: 100%;
   margin-bottom: 2rem;
 
   overflow: hidden;
@@ -83,8 +107,21 @@
 
 .filter-group {
   border: none;
+  padding: 0;
   margin-bottom: 1rem;
 }
+
+.filter-area>.filter-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.filter-group legend {
+  font-weight: 700;
+}
+
 .checkbox-option {
   display: flex;
   align-items: center;
@@ -92,4 +129,20 @@
 
   width: fit-content;
   cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .filter-area>.filter-group {
+    grid-template-columns: 1fr;
+  }
+
+  .search-button {
+    padding-inline: 1rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .filter-area>.filter-group {
+    display: block;
+  }
 }
