@@ -1,3 +1,9 @@
+# Rick and Morty Character Explorer
+
+## Live app
+
+http://it2810-12.idi.ntnu.no/project1/
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
