@@ -150,7 +150,7 @@ export default function CharactersPage() {
   }
 
   return (
-    <main className="content">
+    <section className="content">
       <section className="search-area" aria-label="Characters">
         <form
           className="searchbar"
@@ -221,6 +221,6 @@ export default function CharactersPage() {
           onToggleFavorite={() => handleToggleFavorite(selectedCharacter.id)}
         />
       )}
-    </main>
+    </section>
   );
 }
