@@ -1,11 +1,7 @@
 import Hero from "../components/Hero";
 
 function HomePage() {
-  return (
-    <main>
-      <Hero />
-    </main>
-  );
+  return <Hero />;
 }
 
 export default HomePage;
