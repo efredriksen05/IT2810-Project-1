@@ -1,6 +1,7 @@
 import "./CharacterCardSmall.css";
 import CardShape from "../assets/card-shape.svg";
 import StarShape from "../assets/star.svg";
+import StarFilledShape from "../assets/star-filled.svg";
 
 type CharacterCardSmallProps = {
   name: string;
@@ -44,7 +45,7 @@ export default function CharacterCardSmall({
           }
         >
           <img
-            src={StarShape}
+            src={isFavorite ? StarFilledShape : StarShape}
             alt=""
             className={`star ${isFavorite ? "star-favorite" : ""}`}
           />
