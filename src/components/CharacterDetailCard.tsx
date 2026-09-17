@@ -85,8 +85,8 @@ export default function CharacterDetailCard({
           <img src={X} alt="" />
         </button>
 
-        <div className="detail-info">
-          <div className="detail-heading">
+        <div className="detail-info-section">
+          <div className="info-heading">
             <h2 id="character-detail-title">{character.name}</h2>
             <button
               type="button"
@@ -132,7 +132,7 @@ export default function CharacterDetailCard({
               ● {character.status}
             </span>
           </div>
-          <div className="origin">
+          <div className="origin-section">
             <img src={Globe} alt="globe-icon" />
             <span>
               <p>Origin</p>
@@ -140,7 +140,7 @@ export default function CharacterDetailCard({
             </span>
           </div>
 
-          <div className="detail-episodes">
+          <div className="detail-episodes-section">
             <div className="episodes-heading">
               <h3>Episodes</h3>
               <span className="info-field">{character.episode.length}</span>

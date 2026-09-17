@@ -30,17 +30,13 @@
   overflow: auto;
 }
 
-.detail-info {
+.detail-info-section {
   flex: 1 1 55%;
   min-width: 0;
 }
 
-.detail-info p {
+.detail-info-section p {
   font-weight: 400;
-}
-
-.detail-info strong {
-  font-weight: 800;
 }
 
 .detail-image-section {
@@ -58,12 +54,7 @@
   gap: 0.5rem;
 }
 
-.character-facts p {
-  margin-right: 1rem;
-  padding: 0;
-}
-
-.detail-info h2 {
+.detail-info-section h2 {
   margin: 0;
 
   color: white;
@@ -122,12 +113,12 @@
   height: 1.5rem;
 }
 
-.detail-episodes h3 {
+.detail-episodes-section h3 {
   font-size: 2rem;
   text-transform: uppercase;
 }
 
-.detail-episodes ul {
+.detail-episodes-section ul {
   height: 12rem;
   margin: 0;
   padding: 0;
@@ -135,7 +126,7 @@
   list-style: none;
 }
 
-.detail-episodes li {
+.detail-episodes-section li {
   margin-bottom: 0.4rem;
   padding: 0.5rem;
   border-radius: 0.6rem;
@@ -207,9 +198,8 @@
   border-color: rgba(255, 255, 255, 0.12);
 }
 
-.detail-heading {
+.info-heading {
   display: flex;
-  flex-direction: row;
   align-items: center;
   gap: 1rem;
 
@@ -240,20 +230,20 @@
   filter: brightness(0) invert(1);
 }
 
-.origin {
+.origin-section {
   margin-top: 2rem;
   display: flex;
   gap: 1rem;
   border-bottom: 2px solid rgba(255, 255, 255, 0.12);
 }
 
-.origin img {
+.origin-section img {
   width: 2rem;
   padding-bottom: 2rem;
   filter: invert(1);
 }
 
-.origin p {
+.origin-section p {
   color: rgba(255, 255, 255, 0.6);
   font-size: smaller;
 }
@@ -264,7 +254,7 @@
 }
 
 @media (max-width: 750px) {
-  .detail-heading {
+  .info-heading {
     width: 100%;
   }
 
@@ -274,13 +264,9 @@
 
   .detail-card {
     flex-direction: column;
-
     width: 100%;
-    max-width: 100%;
     max-height: calc(100dvh - 1.5rem);
     padding: 3rem 2.75rem 1.5rem;
-    box-sizing: border-box;
-
     overflow-y: auto;
   }
 
@@ -289,20 +275,14 @@
     transform-origin: center;
   }
 
-  .detail-info h2 {
+  .detail-info-section h2 {
     white-space: normal;
     font-size: 2rem;
     overflow-wrap: anywhere;
   }
 
-  .detail-info p {
+  .detail-info-section p {
     font-size: 1rem;
-    overflow-wrap: anywhere;
-  }
-
-  .detail-character-image {
-    width: 90%;
-    height: 90%;
   }
 
   .detail-image-frame {
@@ -310,11 +290,11 @@
     padding: 0;
   }
 
-  .detail-episodes h3 {
+  .detail-episodes-section h3 {
     font-size: 1.5rem;
   }
 
-  .detail-episodes li {
+  .detail-episodes-section li {
     font-size: 1rem;
   }
 
@@ -336,20 +316,8 @@
     height: 2.25rem;
   }
 
-  .detail-favorite-button {
-    left: auto;
-    right: 0.5rem;
-    bottom: 0.5rem;
-  }
-
   .detail-image-section {
     width: min(100%, 24rem);
     margin: 0 auto;
-  }
-}
-
-@media (max-width: 420px) {
-  .character-facts {
-    grid-template-columns: 1fr;
   }
 }
