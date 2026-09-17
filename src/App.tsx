@@ -1,11 +1,10 @@
-import "./App.css";
-import HomePage from "./pages/HomePage";
+import HeroPage from "./pages/HeroPage";
 import CharactersPage from "./pages/CharactersPage";
 
 function App() {
   return (
     <main>
-      <HomePage />
+      <HeroPage />
       <CharactersPage />
     </main>
   );

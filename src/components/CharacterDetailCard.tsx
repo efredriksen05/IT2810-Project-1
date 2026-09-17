@@ -1,10 +1,14 @@
 import "./CharacterDetailCard.css";
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query";
 
 import type { Character } from "../types/Character";
 import DetailCardShape from "../assets/detail-card-shape.svg";
+import Mars from "../assets/mars.svg";
+import Venus from "../assets/venus.svg";
+import Globe from "../assets/globe.svg";
 import ArrowLeft from "../assets/arrow-left.svg";
 import ArrowRight from "../assets/arrow-right.svg";
+import UserRound from "../assets/user-round.svg";
 import X from "../assets/X.svg";
 import Star from "../assets/star.svg";
 import StarFilled from "../assets/star-filled.svg";
@@ -27,11 +31,11 @@ type Episode = {
 // AI was used to create the fetchEpisodes function
 async function fetchEpisodes(character: Character): Promise<Episode[]> {
   const episodeIds = character.episode
-    .map((episodeUrl) => episodeUrl.split('/').pop())
-    .join(',');
+    .map((episodeUrl) => episodeUrl.split("/").pop())
+    .join(",");
 
   const response = await fetch(
-    `https://rickandmortyapi.com/api/episode/${episodeIds}`
+    `https://rickandmortyapi.com/api/episode/${episodeIds}`,
   );
 
   if (!response.ok) {
@@ -51,14 +55,18 @@ export default function CharacterDetailCard({
   isFavorite,
   onToggleFavorite,
 }: CharacterDetailCardProps) {
-  
   const { data: episodes = [] } = useQuery({
-    queryKey: ['episodes', character.id],
-    queryFn: () => fetchEpisodes(character)
+    queryKey: ["episodes", character.id],
+    queryFn: () => fetchEpisodes(character),
   });
 
   return (
-    <div className="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="character-detail-title">
+    <div
+      className="detail-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="character-detail-title"
+    >
       <button
         type="button"
         className="previous-button"
@@ -78,28 +86,66 @@ export default function CharacterDetailCard({
           <img src={X} alt="" />
         </button>
 
-        <div className="detail-info">
-          <div className="detail-heading">
+        <div className="detail-info-section">
+          <div className="info-heading">
             <h2 id="character-detail-title">{character.name}</h2>
+            <button
+              type="button"
+              className="detail-favorite-button"
+              onClick={onToggleFavorite}
+              aria-label={
+                isFavorite
+                  ? `Remove ${character.name} from favorites`
+                  : `Add ${character.name} to favorites`
+              }
+            >
+              <img
+                src={isFavorite ? StarFilled : Star}
+                alt=""
+                className={`detail-star ${
+                  isFavorite ? "detail-star-favorite" : ""
+                }`}
+              />
+            </button>
           </div>
 
           <div className="character-facts">
-            <p>
-              <strong>Gender:</strong> {character.gender}
-            </p>
-            <p>
-              <strong>Origin:</strong> {character.origin.name}
-            </p>
-            <p>
-              <strong>Species:</strong> {character.species}
-            </p>
-            <p>
-              <strong>Status:</strong> {character.status}
-            </p>
+            <span
+              className={`info-field gender-${character.gender.toLowerCase()}`}
+            >
+              <span className="gender-symbol">
+                {character.gender === "Male" ? (
+                  <img src={Mars} alt="" />
+                ) : character.gender === "Female" ? (
+                  <img src={Venus} alt="" />
+                ) : (
+                  "⚪"
+                )}
+              </span>
+              {character.gender}
+            </span>
+            <span className="info-field">
+              <img src={UserRound} alt="" /> {character.species}
+            </span>
+            <span
+              className={`info-field status-${character.status.toLowerCase()}`}
+            >
+              ● {character.status}
+            </span>
+          </div>
+          <div className="origin-section">
+            <img src={Globe} alt="globe-icon" />
+            <span>
+              <p>Origin</p>
+              {character.origin.name}
+            </span>
           </div>
 
-          <div className="detail-episodes">
-            <h3>Episodes</h3>
+          <div className="detail-episodes-section">
+            <div className="episodes-heading">
+              <h3>Episodes</h3>
+              <span className="info-field">{character.episode.length}</span>
+            </div>
             <ul>
               {episodes.map((episode) => (
                 <li key={episode.id}>
@@ -111,24 +157,6 @@ export default function CharacterDetailCard({
         </div>
 
         <div className="detail-image-section">
-          <button
-            type="button"
-            className="detail-favorite-button"
-            onClick={onToggleFavorite}
-            aria-label={
-              isFavorite
-                ? `Remove ${character.name} from favorites`
-                : `Add ${character.name} to favorites`
-            }
-          >
-            <img
-              src={isFavorite ? StarFilled : Star}
-              alt=""
-              className={`detail-star ${isFavorite ? "detail-star-favorite" : ""
-                }`}
-            />
-          </button>
-
           <div className="detail-image-frame">
             <img src={DetailCardShape} alt="" className="detail-card-shape" />
 
