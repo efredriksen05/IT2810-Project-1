@@ -37,8 +37,6 @@ const mockCharacters = [
   },
 ];
 
-// CharacterPage bruker React Query,
-// så testen trenger en QueryClientProvider.
 function renderWithQueryClient(ui: React.ReactNode) {
   const queryClient = new QueryClient({
     defaultOptions: {
@@ -53,12 +51,10 @@ function renderWithQueryClient(ui: React.ReactNode) {
   );
 }
 
-// Mock fetch for både characters og episodes
 function mockFetch() {
   vi.stubGlobal(
     "fetch",
     vi.fn().mockImplementation((url: string) => {
-      // CharactersPage henter characters
       if (url.includes("/character")) {
         return Promise.resolve({
           ok: true,
@@ -68,7 +64,6 @@ function mockFetch() {
         });
       }
 
-      // CharacterDetailCard henter episodes
       if (url.includes("/episode")) {
         return Promise.resolve({
           ok: true,
@@ -163,7 +158,6 @@ describe("CharactersPage", () => {
 
     await screen.findByText("Rick Sanchez");
 
-    // Open Rick
     await user.click(
       screen.getAllByRole("button", {
         name: "Details",
@@ -176,7 +170,6 @@ describe("CharactersPage", () => {
       }),
     ).toBeInTheDocument();
 
-    // Go to Summer
     await user.click(
       screen.getByRole("button", {
         name: "Next character",
@@ -199,7 +192,6 @@ describe("CharactersPage", () => {
 
     await screen.findByText("Rick Sanchez");
 
-    // Open Summer
     await user.click(
       screen.getAllByRole("button", {
         name: "Details",
@@ -212,7 +204,6 @@ describe("CharactersPage", () => {
       }),
     ).toBeInTheDocument();
 
-    // Go back to Rick
     await user.click(
       screen.getByRole("button", {
         name: "Previous character",
