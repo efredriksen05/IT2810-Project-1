@@ -6,8 +6,8 @@ import "./HeroPage.css";
 function HeroPage() {
   return (
     <main className="hero">
-      <section className="hero-stuff">
-        <div className="hero-content">
+      <section className="hero-content">
+        <div className="hero-text">
           <img className="logo" src={Logo} alt="Rick and Morty" />
 
           <p className="hero-description">
@@ -22,8 +22,7 @@ function HeroPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            {" "}
-            Read more{" "}
+            Read more
           </a>
         </div>
 
