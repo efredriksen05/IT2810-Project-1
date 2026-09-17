@@ -1,0 +1,54 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CharacterCardSmall > matches snapshot 1`] = `
+<div>
+  <article
+    class="card-content"
+  >
+    <div
+      class="small-card-frame"
+    >
+      <img
+        alt=""
+        class="card-shape"
+        src="data:image/svg+xml,%3csvg%20width='196'%20height='275'%20viewBox='0%200%20196%20275'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20filter='url(%23filter0_n_93_129)'%3e%3cpath%20d='M0%2020C0%208.9543%208.95431%200%2020%200H97.85H175.7C186.746%200%20195.7%208.95431%20195.7%2020V134.068V225.85C195.7%20234.89%20188.372%20242.218%20179.332%20242.218H178.965C170.128%20242.218%20162.963%20249.382%20162.963%20258.22C162.963%20267.057%20155.799%20274.221%20146.962%20274.221H97.85H20C8.95429%20274.221%200%20265.267%200%20254.221V134.068V49.0929V20Z'%20fill='%2382B70C'/%3e%3c/g%3e%3cdefs%3e%3cfilter%20id='filter0_n_93_129'%20x='0'%20y='0'%20width='195.7'%20height='274.221'%20filterUnits='userSpaceOnUse'%20color-interpolation-filters='sRGB'%3e%3cfeFlood%20flood-opacity='0'%20result='BackgroundImageFix'/%3e%3cfeBlend%20mode='normal'%20in='SourceGraphic'%20in2='BackgroundImageFix'%20result='shape'/%3e%3cfeTurbulence%20type='fractalNoise'%20baseFrequency='2%202'%20stitchTiles='stitch'%20numOctaves='3'%20result='noise'%20seed='900'%20/%3e%3cfeColorMatrix%20in='noise'%20type='luminanceToAlpha'%20result='alphaNoise'%20/%3e%3cfeComponentTransfer%20in='alphaNoise'%20result='coloredNoise1'%3e%3cfeFuncA%20type='discrete'%20tableValues='0%200%200%200%200%200%200%200%200%200%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%201%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20'/%3e%3c/feComponentTransfer%3e%3cfeComposite%20operator='in'%20in2='shape'%20in='coloredNoise1'%20result='noise1Clipped'%20/%3e%3cfeFlood%20flood-color='rgba(0,%200,%200,%200.25)'%20result='color1Flood'%20/%3e%3cfeComposite%20operator='in'%20in2='noise1Clipped'%20in='color1Flood'%20result='color1'%20/%3e%3cfeMerge%20result='effect1_noise_93_129'%3e%3cfeMergeNode%20in='shape'%20/%3e%3cfeMergeNode%20in='color1'%20/%3e%3c/feMerge%3e%3c/filter%3e%3c/defs%3e%3c/svg%3e"
+      />
+      <div
+        class="character-info"
+      >
+        <img
+          alt="character image"
+          class="character-image"
+          src="rick.jpg"
+        />
+        <p
+          class="character-name"
+        >
+          Rick Sanchez
+        </p>
+        <div
+          class="card-buttons"
+        >
+          <button
+            class="details-button"
+            type="button"
+          >
+            Details
+          </button>
+        </div>
+      </div>
+      <button
+        aria-label="Add Rick Sanchez to favorites"
+        class="favorite-button"
+        type="button"
+      >
+        <img
+          alt=""
+          class="star "
+          src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='currentColor'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%20class='lucide%20lucide-star'%3e%3cpath%20d='M11.525%202.295a.53.53%200%200%201%20.95%200l2.31%204.679a2.123%202.123%200%200%200%201.595%201.16l5.166.756a.53.53%200%200%201%20.294.904l-3.736%203.638a2.123%202.123%200%200%200-.611%201.878l.882%205.14a.53.53%200%200%201-.771.56l-4.618-2.428a2.122%202.122%200%200%200-1.973%200L6.396%2021.01a.53.53%200%200%201-.77-.56l.881-5.139a2.122%202.122%200%200%200-.611-1.879L2.16%209.795a.53.53%200%200%201%20.294-.906l5.165-.755a2.122%202.122%200%200%200%201.597-1.16z'/%3e%3c/svg%3e"
+        />
+      </button>
+    </div>
+  </article>
+</div>
+`;
