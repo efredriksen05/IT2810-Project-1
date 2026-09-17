@@ -113,6 +113,35 @@ export default function CharactersPage() {
     );
   }
 
+  // Changed with help from AI as it needed fitting for dropdown.
+  function renderFilterOptions() {
+    return filters.map((filter) => (
+      <fieldset key={filter.title} className="filter-group">
+        <legend>{filter.title}</legend>
+        {filter.options.map((option) => (
+          <label key={option} className="checkbox-option">
+            <input
+              type="checkbox"
+              name={filter.key}
+              value={option.toLowerCase()}
+              checked={selectedFilters[filter.key].includes(
+                option.toLowerCase(),
+              )}
+              onChange={(event) =>
+                handleFilterChange(
+                  filter.key,
+                  event.target.value,
+                  event.target.checked,
+                )
+              }
+            />{" "}
+            {option}
+          </label>
+        ))}
+      </fieldset>
+    ));
+  }
+
   function showPreviousCharacter() {
     if (!selectedCharacter) return;
 
@@ -161,32 +190,15 @@ export default function CharactersPage() {
         </section>
       </section>
       <div className="filter-area" aria-label="Filters">
-        <aside className="filter-group">
-          {filters.map((filter) => (
-            <fieldset key={filter.title} className="filter-group">
-              <legend>{filter.title}</legend>
-              {filter.options.map((option) => (
-                <label key={option} className="checkbox-option">
-                  <input
-                    type="checkbox"
-                    name={filter.key}
-                    value={option.toLowerCase()}
-                    checked={selectedFilters[filter.key].includes(
-                      option.toLowerCase(),
-                    )}
-                    onChange={(event) =>
-                      handleFilterChange(
-                        filter.key,
-                        event.target.value,
-                        event.target.checked,
-                      )
-                    }
-                  />{" "}
-                  {option}
-                </label>
-              ))}
-            </fieldset>
-          ))}
+        <details className="filter-dropdown">
+          <summary>
+            Filters
+            <span className="filter-dropdown-icon" aria-hidden="true" />
+          </summary>
+          <div className="filter-options">{renderFilterOptions()}</div>
+        </details>
+        <aside className="filter-sidebar">
+          {renderFilterOptions()}
         </aside>
       </div>
       {selectedCharacter && (
