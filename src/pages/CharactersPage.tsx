@@ -16,9 +16,10 @@ import {
 } from "../utils/filterCharacters";
 
 const filters: { title: string; key: FilterCategory; options: string[] }[] = [
+  { title: "Favorite", key: "favorite", options: ["My favorites"] },
   { title: "Gender", key: "gender", options: ["Female", "Male", "Unknown"] },
   { title: "Species", key: "species", options: ["Human", "Alien", "Unknown"] },
-  { title: "Status", key: "status", options: ["Alive", "Dead", "Unknown"] },
+  { title: "Status", key: "status", options: ["Alive", "Dead", "Unknown"] }
 ];
 
 // AI was used to create the fetchCharacters function
@@ -51,6 +52,7 @@ export default function CharactersPage() {
       }
 
       return {
+        favorite: [],
         gender: [],
         species: [],
         status: [],
@@ -85,6 +87,7 @@ export default function CharactersPage() {
     characters,
     searchQuery,
     selectedFilters,
+    favoriteCharacterIds,
   );
 
   function handleFilterChange(
