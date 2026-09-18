@@ -8,7 +8,7 @@ The webpage can be accessed through a virtual machine at:
 
 ## Overview
 
-This project collects and displays data from an external REST API for the popular TV show _Rick and Morty_. Users can search for and filter characters using the search bar or filter menu. More detailed information about each character can be viewed by clicking the `Details` button. Each character card also has a star button that allows users to add characters to their favorites.
+This project collects and displays data from an external REST API for the popular TV show _Rick and Morty_. To demonstrate the application's functionality and navigation without using an unnecessarily large dataset, only the first page of characters is fetched from the API. Users can search for and filter characters using the search bar or filter menu. More detailed information about each character can be viewed by clicking the `Details` button. Each character card also has a star button that allows users to add characters to their favorites.
 
 The API documentation can be found here:
 
@@ -47,6 +47,7 @@ npm test
 We performed manual testing for responiveness and user experience. This was done in both landscape and portrait orientations on the following devices:
 
 - iPhone 16
+- iPhone 17
 - iPhone 13
 - iPad Air
 - Macbook Air
