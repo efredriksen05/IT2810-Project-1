@@ -150,10 +150,10 @@ export default function CharacterDetailCard({
           </div>
           <div className="origin-section">
             <img src={Globe} alt="globe-icon" />
-            <span>
+            <div>
               <p>Origin</p>
               {character.origin.name}
-            </span>
+            </div>
           </div>
 
           <div className="detail-episodes-section">
