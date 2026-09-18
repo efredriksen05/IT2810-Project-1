@@ -34,7 +34,7 @@ describe("CharacterCardSmall", () => {
       />,
     );
 
-    const image = screen.getByAltText("character image");
+    const image = screen.getByAltText("Rick Sanchez");
     expect(image).toHaveAttribute("src", "rick.jpg");
   });
 
