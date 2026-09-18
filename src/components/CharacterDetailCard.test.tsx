@@ -1,5 +1,5 @@
 import React from "react";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -208,5 +208,22 @@ describe("CharacterDetailCard", () => {
     );
 
     expect(onPrevious).toHaveBeenCalledOnce();
+  });
+
+  it("closes the detail card when 'esc' is pressed", () => {
+    const onClose = vi.fn();
+    renderWithQueryClient(
+      <CharacterDetailCard
+        character={mockCharacter}
+        onClose={onClose}
+        onPrevious={vi.fn()}
+        onNext={vi.fn()}
+        isFavorite={false}
+        onToggleFavorite={vi.fn()}
+      />,
+    );
+    fireEvent.keyDown(window, { key: "Escape" });
+
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

@@ -16,10 +16,10 @@ import {
 } from "../utils/filterCharacters";
 
 const filters: { title: string; key: FilterCategory; options: string[] }[] = [
-  { title: "Favorite", key: "favorite", options: ["My favorites"] },
+  { title: "Favorites", key: "favorite", options: ["My favorites"] },
   { title: "Gender", key: "gender", options: ["Female", "Male", "Unknown"] },
   { title: "Species", key: "species", options: ["Human", "Alien", "Unknown"] },
-  { title: "Status", key: "status", options: ["Alive", "Dead", "Unknown"] }
+  { title: "Status", key: "status", options: ["Alive", "Dead", "Unknown"] },
 ];
 
 // AI was used to create the fetchCharacters function
@@ -48,9 +48,17 @@ export default function CharactersPage() {
       const storedFilters = sessionStorage.getItem("selectedFilters");
 
       if (storedFilters) {
-        return JSON.parse(storedFilters);
+        try {
+          return JSON.parse(storedFilters);
+        } catch {
+          return {
+            favorite: [],
+            gender: [],
+            species: [],
+            status: [],
+          };
+        }
       }
-
       return {
         favorite: [],
         gender: [],
@@ -65,7 +73,11 @@ export default function CharactersPage() {
       const storedFavorites = localStorage.getItem("favoriteCharacterIds");
 
       if (storedFavorites) {
-        return JSON.parse(storedFavorites);
+        try {
+          return JSON.parse(storedFavorites);
+        } catch {
+          return [];
+        }
       }
 
       return [];
@@ -197,9 +209,7 @@ export default function CharactersPage() {
           </summary>
           <div className="filter-options">{renderFilterOptions()}</div>
         </details>
-        <aside className="filter-sidebar">
-          {renderFilterOptions()}
-        </aside>
+        <aside className="filter-sidebar">{renderFilterOptions()}</aside>
       </div>
       {selectedCharacter && (
         <CharacterDetailCard
