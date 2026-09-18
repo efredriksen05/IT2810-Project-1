@@ -5,8 +5,8 @@ import "./HeroPage.css";
 
 function HeroPage() {
   return (
-    <section className="hero">
-      <section className="hero-content">
+    <header className="hero">
+      <div className="hero-content">
         <div className="hero-text">
           <img className="logo" src={Logo} alt="Rick and Morty" />
 
@@ -31,8 +31,8 @@ function HeroPage() {
           src={HeroImage}
           alt="Rick and Morty characters"
         />
-      </section>
-    </section>
+      </div>
+    </header>
   );
 }
 

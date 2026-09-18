@@ -18,6 +18,7 @@ export default function Searchbar({
         name="search"
         className="searchfield"
         placeholder="Enter a character name..."
+        aria-label="Search characters"
         value={searchQuery}
         onChange={(event) => onSearchChange(event.target.value)}
       />

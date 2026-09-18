@@ -24,11 +24,15 @@ export default function CharacterCardSmall({
         <img src={CardShape} alt="" className="card-shape" />
 
         <div className="character-info">
-          <img src={image} alt="character image" className="character-image" />
+          <img src={image} alt={name} className="character-image" />
           <p className="character-name">{name}</p>
 
           <div className="card-buttons">
-            <button type="button" className="details-button" onClick={onDetails}>
+            <button
+              type="button"
+              className="details-button"
+              onClick={onDetails}
+            >
               Details
             </button>
           </div>

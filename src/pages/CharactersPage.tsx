@@ -185,10 +185,10 @@ export default function CharactersPage() {
   }
 
   return (
-    <section className="content">
+    <div className="content">
       <section className="search-area" aria-label="Characters">
         <Searchbar searchQuery={searchQuery} onSearchChange={setSearchQuery} />
-        <section className="character-cards">
+        <div className="character-cards">
           {filteredCharacters.map((character) => (
             <CharacterCardSmall
               key={character.id}
@@ -199,9 +199,9 @@ export default function CharactersPage() {
               onDetails={() => setSelectedCharacter(character)}
             />
           ))}
-        </section>
+        </div>
       </section>
-      <div className="filter-area" aria-label="Filters">
+      <aside className="filter-area" aria-label="Character filters">
         <details className="filter-dropdown">
           <summary>
             Filters
@@ -209,8 +209,8 @@ export default function CharactersPage() {
           </summary>
           <div className="filter-options">{renderFilterOptions()}</div>
         </details>
-        <aside className="filter-sidebar">{renderFilterOptions()}</aside>
-      </div>
+        <div className="filter-sidebar">{renderFilterOptions()}</div>
+      </aside>
       {selectedCharacter && (
         <CharacterDetailCard
           character={selectedCharacter}
@@ -221,6 +221,6 @@ export default function CharactersPage() {
           onToggleFavorite={() => handleToggleFavorite(selectedCharacter.id)}
         />
       )}
-    </section>
+    </div>
   );
 }
