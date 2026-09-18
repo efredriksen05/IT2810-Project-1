@@ -32,7 +32,7 @@ The webpage will then be available at the local URL provided in the terminal (lo
 
 ## Tests
 
-The project has a test line coverage of 90%. To measure and review the current test coverage, run the following command in the terminal:
+The project has a test line coverage of 86%. To measure and review the current test coverage, run the following command in the terminal:
 
 ```bash
 npm test -- --coverage
