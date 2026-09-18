@@ -12,6 +12,7 @@ import UserRound from "../assets/user-round.svg";
 import X from "../assets/X.svg";
 import Star from "../assets/star.svg";
 import StarFilled from "../assets/star-filled.svg";
+import { useEffect } from "react";
 
 type CharacterDetailCardProps = {
   character: Character;
@@ -59,6 +60,20 @@ export default function CharacterDetailCard({
     queryKey: ["episodes", character.id],
     queryFn: () => fetchEpisodes(character),
   });
+
+  // Closes detailcard when "esc" is pressed
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
 
   return (
     <div
