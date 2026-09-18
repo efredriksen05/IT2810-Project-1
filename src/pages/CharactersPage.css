@@ -1,4 +1,5 @@
 .content {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -51,7 +52,7 @@
   min-width: 0;
 }
 
-.character-cards>* {
+.character-cards > * {
   justify-self: center;
 }
 
@@ -192,8 +193,7 @@
   }
 
   .character-cards {
-    grid-template-columns:
-      repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
   }
 
   .filter-options,

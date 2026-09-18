@@ -244,11 +244,11 @@ describe("CharactersPage", () => {
 
     await screen.findByText("Rick Sanchez");
 
-    await user.click(
-      screen.getByRole("checkbox", {
-        name: "Female",
-      }),
-    );
+    const femaleCheckboxes = screen.getAllByRole("checkbox", {
+      name: "Female",
+    });
+
+    await user.click(femaleCheckboxes[0]);
 
     expect(screen.getByText("Summer Smith")).toBeInTheDocument();
 
