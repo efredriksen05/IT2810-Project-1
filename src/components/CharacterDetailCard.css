@@ -249,8 +249,7 @@
 }
 
 .detail-star-favorite {
-  filter: brightness(0) saturate(100%) invert(84%) sepia(85%) saturate(829%)
-    hue-rotate(359deg) brightness(105%) contrast(104%);
+  filter: none;
 }
 
 @media (max-width: 750px) {

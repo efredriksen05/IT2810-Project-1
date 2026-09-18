@@ -11,6 +11,7 @@ import ArrowRight from "../assets/arrow-right.svg";
 import UserRound from "../assets/user-round.svg";
 import X from "../assets/X.svg";
 import Star from "../assets/star.svg";
+import StarFilled from "../assets/star-filled.svg";
 
 type CharacterDetailCardProps = {
   character: Character;
@@ -99,7 +100,7 @@ export default function CharacterDetailCard({
               }
             >
               <img
-                src={Star}
+                src={isFavorite ? StarFilled : Star}
                 alt=""
                 className={`detail-star ${
                   isFavorite ? "detail-star-favorite" : ""

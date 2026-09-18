@@ -16,9 +16,10 @@ import {
 } from "../utils/filterCharacters";
 
 const filters: { title: string; key: FilterCategory; options: string[] }[] = [
+  { title: "Favorite", key: "favorite", options: ["My favorites"] },
   { title: "Gender", key: "gender", options: ["Female", "Male", "Unknown"] },
   { title: "Species", key: "species", options: ["Human", "Alien", "Unknown"] },
-  { title: "Status", key: "status", options: ["Alive", "Dead", "Unknown"] },
+  { title: "Status", key: "status", options: ["Alive", "Dead", "Unknown"] }
 ];
 
 // AI was used to create the fetchCharacters function
@@ -51,6 +52,7 @@ export default function CharactersPage() {
       }
 
       return {
+        favorite: [],
         gender: [],
         species: [],
         status: [],
@@ -85,6 +87,7 @@ export default function CharactersPage() {
     characters,
     searchQuery,
     selectedFilters,
+    favoriteCharacterIds,
   );
 
   function handleFilterChange(
@@ -108,6 +111,35 @@ export default function CharactersPage() {
         ? previousFavorites.filter((id) => id !== characterId)
         : [...previousFavorites, characterId],
     );
+  }
+
+  // Changed with help from AI as it needed fitting for dropdown.
+  function renderFilterOptions() {
+    return filters.map((filter) => (
+      <fieldset key={filter.title} className="filter-group">
+        <legend>{filter.title}</legend>
+        {filter.options.map((option) => (
+          <label key={option} className="checkbox-option">
+            <input
+              type="checkbox"
+              name={filter.key}
+              value={option.toLowerCase()}
+              checked={selectedFilters[filter.key].includes(
+                option.toLowerCase(),
+              )}
+              onChange={(event) =>
+                handleFilterChange(
+                  filter.key,
+                  event.target.value,
+                  event.target.checked,
+                )
+              }
+            />{" "}
+            {option}
+          </label>
+        ))}
+      </fieldset>
+    ));
   }
 
   function showPreviousCharacter() {
@@ -158,32 +190,15 @@ export default function CharactersPage() {
         </section>
       </section>
       <div className="filter-area" aria-label="Filters">
-        <aside className="filter-group">
-          {filters.map((filter) => (
-            <fieldset key={filter.title} className="filter-group">
-              <legend>{filter.title}</legend>
-              {filter.options.map((option) => (
-                <label key={option} className="checkbox-option">
-                  <input
-                    type="checkbox"
-                    name={filter.key}
-                    value={option.toLowerCase()}
-                    checked={selectedFilters[filter.key].includes(
-                      option.toLowerCase(),
-                    )}
-                    onChange={(event) =>
-                      handleFilterChange(
-                        filter.key,
-                        event.target.value,
-                        event.target.checked,
-                      )
-                    }
-                  />{" "}
-                  {option}
-                </label>
-              ))}
-            </fieldset>
-          ))}
+        <details className="filter-dropdown">
+          <summary>
+            Filters
+            <span className="filter-dropdown-icon" aria-hidden="true" />
+          </summary>
+          <div className="filter-options">{renderFilterOptions()}</div>
+        </details>
+        <aside className="filter-sidebar">
+          {renderFilterOptions()}
         </aside>
       </div>
       {selectedCharacter && (

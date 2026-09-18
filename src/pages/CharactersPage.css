@@ -17,10 +17,7 @@
 .filter-area {
   order: 1;
   width: 100%;
-  padding: 1rem;
   box-sizing: border-box;
-  border: 2px solid #3f3f3f;
-  border-radius: 1rem;
 }
 
 @media (min-width: 768px) {
@@ -42,6 +39,8 @@
     height: fit-content;
     margin-right: 1rem;
     padding: 2rem;
+    border: 2px solid #3f3f3f;
+    border-radius: 1rem;
   }
 }
 
@@ -113,11 +112,57 @@
   margin-bottom: 1rem;
 }
 
-.filter-area>.filter-group {
+/* The CSS for the dropdown menu was made with help from AI */
+.filter-dropdown {
+  border: 2px solid #3f3f3f;
+  border-radius: 0.5rem;
+  background: #282828;
+}
+
+.filter-dropdown summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-weight: 700;
+  color: #f3f4f6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.filter-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-dropdown-icon {
+  display: inline-flex;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.filter-dropdown[open] .filter-dropdown-icon {
+  transform: rotate(225deg);
+}
+
+.filter-options,
+.filter-sidebar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
   margin: 0;
+}
+
+.filter-options {
+  padding: 0 1rem 1rem;
+}
+
+.filter-sidebar {
+  display: none;
 }
 
 .filter-group legend {
@@ -134,8 +179,12 @@
 }
 
 @media (min-width: 768px) {
-  .filter-area>.filter-group {
-    grid-template-columns: 1fr;
+  .filter-dropdown {
+    display: none;
+  }
+
+  .filter-sidebar {
+    display: block;
   }
 
   .search-button {
@@ -147,13 +196,14 @@
       repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
   }
 
-  .filter-area>.filter-group {
-    display: block;
+  .filter-options,
+  .filter-sidebar {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 420px) {
-  .filter-area>.filter-group {
+  .filter-options {
     grid-template-columns: 1fr;
   }
 }
