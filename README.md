@@ -16,7 +16,7 @@ The API documentation can be found here:
 
 ## Get started
 
-Before running the project, make sure you have `Node.js` installed on your machine. Install the project dependencies with:
+Before running the project, make sure you have `Node.js v24.6.X+` and `npm v11.+` installed on your machine. Install the project dependencies with:
 
 ```bash
 npm install
@@ -43,6 +43,14 @@ Each component has its own test file covering its most important functionality. 
 ```bash
 npm test
 ```
+
+We performed manual testing for responiveness and user experience. This was done in both landscape and portrait orientations on the following devices:
+
+- iPhone 16
+- iPhone 13
+- iPad Air
+- Macbook Air
+- Macbook Pro
 
 ## Developed by
 
