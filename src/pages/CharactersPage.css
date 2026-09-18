@@ -1,44 +1,69 @@
 .content {
   display: flex;
-  padding-top: 6rem;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: min(100%, 74rem);
+  margin: 0 auto;
+  padding: 6rem 1rem 2rem;
+  box-sizing: border-box;
 }
 
 .search-area {
-  max-width: 56rem;
+  order: 2;
+  flex: 1;
+  min-width: 0;
 }
 
 .filter-area {
-  display: none;
+  order: 1;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 768px) {
+  .content {
+    flex-direction: row;
+    align-items: flex-start;
+    padding-inline: 2rem;
+  }
+
+  .search-area {
+    order: 1;
+  }
+
   .filter-area {
     display: block;
+    order: 2;
+    flex: 0 0 13rem;
     width: 13rem;
     height: fit-content;
     margin-right: 1rem;
-    border: 2px solid #3f3f3f;
-
-    border-radius: 1rem;
     padding: 2rem;
+    border: 2px solid #3f3f3f;
+    border-radius: 1rem;
   }
 }
 
 .character-cards {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 2rem;
+  min-width: 0;
+}
+
+.character-cards>* {
+  justify-self: center;
 }
 
 .searchbar {
   display: flex;
-  width: min(95%, 80rem);
+  width: 100%;
   margin-bottom: 2rem;
 
   overflow: hidden;
   border: 2px solid #3f3f3f;
   border-radius: 0.5rem;
+  box-sizing: border-box;
 }
 
 .searchfield {
@@ -83,8 +108,67 @@
 
 .filter-group {
   border: none;
+  padding: 0;
   margin-bottom: 1rem;
 }
+
+/* The CSS for the dropdown menu was made with help from AI */
+.filter-dropdown {
+  border: 2px solid #3f3f3f;
+  border-radius: 0.5rem;
+  background: #282828;
+}
+
+.filter-dropdown summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-weight: 700;
+  color: #f3f4f6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.filter-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-dropdown-icon {
+  display: inline-flex;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.filter-dropdown[open] .filter-dropdown-icon {
+  transform: rotate(225deg);
+}
+
+.filter-options,
+.filter-sidebar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.filter-options {
+  padding: 0 1rem 1rem;
+}
+
+.filter-sidebar {
+  display: none;
+}
+
+.filter-group legend {
+  font-weight: 700;
+}
+
 .checkbox-option {
   display: flex;
   align-items: center;
@@ -92,4 +176,34 @@
 
   width: fit-content;
   cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .filter-dropdown {
+    display: none;
+  }
+
+  .filter-sidebar {
+    display: block;
+  }
+
+  .search-button {
+    padding-inline: 1rem;
+  }
+
+  .character-cards {
+    grid-template-columns:
+      repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  }
+
+  .filter-options,
+  .filter-sidebar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .filter-options {
+    grid-template-columns: 1fr;
+  }
 }

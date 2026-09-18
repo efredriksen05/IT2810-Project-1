@@ -1,12 +1,17 @@
 import "./CharacterDetailCard.css";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import type { Character } from "../types/Character";
 import DetailCardShape from "../assets/detail-card-shape.svg";
+import Mars from "../assets/mars.svg";
+import Venus from "../assets/venus.svg";
+import Globe from "../assets/globe.svg";
 import ArrowLeft from "../assets/arrow-left.svg";
 import ArrowRight from "../assets/arrow-right.svg";
+import UserRound from "../assets/user-round.svg";
 import X from "../assets/X.svg";
 import Star from "../assets/star.svg";
+import StarFilled from "../assets/star-filled.svg";
 
 type CharacterDetailCardProps = {
   character: Character;
@@ -23,6 +28,25 @@ type Episode = {
   episode: string;
 };
 
+// AI was used to create the fetchEpisodes function
+async function fetchEpisodes(character: Character): Promise<Episode[]> {
+  const episodeIds = character.episode
+    .map((episodeUrl) => episodeUrl.split("/").pop())
+    .join(",");
+
+  const response = await fetch(
+    `https://rickandmortyapi.com/api/episode/${episodeIds}`,
+  );
+
+  if (!response.ok) {
+    throw new Error(`Could not fetch episodes: ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  return Array.isArray(data) ? data : [data];
+}
+
 export default function CharacterDetailCard({
   character,
   onClose,
@@ -31,31 +55,18 @@ export default function CharacterDetailCard({
   isFavorite,
   onToggleFavorite,
 }: CharacterDetailCardProps) {
-  const [episodes, setEpisodes] = useState<Episode[]>([]);
-
-  // AI was used to create this useEffect function.
-  useEffect(() => {
-    async function fetchEpisodes() {
-      try {
-        const episodeData = await Promise.all(
-          character.episode.map(async (episodeUrl) => {
-            const response = await fetch(episodeUrl);
-            if (!response.ok) {
-              throw new Error(`Could not fetch episode: ${response.status}`);
-            }
-            return response.json();
-          }),
-        );
-        setEpisodes(episodeData);
-      } catch (error) {
-        console.error(error);
-      }
-    }
-    fetchEpisodes();
-  }, [character]);
+  const { data: episodes = [] } = useQuery({
+    queryKey: ["episodes", character.id],
+    queryFn: () => fetchEpisodes(character),
+  });
 
   return (
-    <div className="detail-overlay">
+    <div
+      className="detail-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="character-detail-title"
+    >
       <button
         type="button"
         className="previous-button"
@@ -75,9 +86,9 @@ export default function CharacterDetailCard({
           <img src={X} alt="" />
         </button>
 
-        <div className="detail-info">
-          <div className="detail-heading">
-            <h2>{character.name}</h2>
+        <div className="detail-info-section">
+          <div className="info-heading">
+            <h2 id="character-detail-title">{character.name}</h2>
             <button
               type="button"
               className="detail-favorite-button"
@@ -89,30 +100,52 @@ export default function CharacterDetailCard({
               }
             >
               <img
-                src={Star}
+                src={isFavorite ? StarFilled : Star}
                 alt=""
-                className={`detail-star ${isFavorite ? "detail-star-favorite" : ""}`}
+                className={`detail-star ${
+                  isFavorite ? "detail-star-favorite" : ""
+                }`}
               />
             </button>
           </div>
 
           <div className="character-facts">
-            <p>
-              <strong>Gender:</strong> {character.gender}
-            </p>
-            <p>
-              <strong>Origin:</strong> {character.origin.name}
-            </p>
-            <p>
-              <strong>Species:</strong> {character.species}
-            </p>
-            <p>
-              <strong>Status:</strong> {character.status}
-            </p>
+            <span
+              className={`info-field gender-${character.gender.toLowerCase()}`}
+            >
+              <span className="gender-symbol">
+                {character.gender === "Male" ? (
+                  <img src={Mars} alt="" />
+                ) : character.gender === "Female" ? (
+                  <img src={Venus} alt="" />
+                ) : (
+                  "⚪"
+                )}
+              </span>
+              {character.gender}
+            </span>
+            <span className="info-field">
+              <img src={UserRound} alt="" /> {character.species}
+            </span>
+            <span
+              className={`info-field status-${character.status.toLowerCase()}`}
+            >
+              ● {character.status}
+            </span>
+          </div>
+          <div className="origin-section">
+            <img src={Globe} alt="globe-icon" />
+            <span>
+              <p>Origin</p>
+              {character.origin.name}
+            </span>
           </div>
 
-          <div className="detail-episodes">
-            <h3>Episodes</h3>
+          <div className="detail-episodes-section">
+            <div className="episodes-heading">
+              <h3>Episodes</h3>
+              <span className="info-field">{character.episode.length}</span>
+            </div>
             <ul>
               {episodes.map((episode) => (
                 <li key={episode.id}>
@@ -123,13 +156,16 @@ export default function CharacterDetailCard({
           </div>
         </div>
 
-        <div className="detail-image-frame">
-          <img src={DetailCardShape} alt="" className="detail-card-shape" />
-          <img
-            src={character.image}
-            alt={character.name}
-            className="detail-character-image"
-          />
+        <div className="detail-image-section">
+          <div className="detail-image-frame">
+            <img src={DetailCardShape} alt="" className="detail-card-shape" />
+
+            <img
+              src={character.image}
+              alt={character.name}
+              className="detail-character-image"
+            />
+          </div>
         </div>
       </article>
 
