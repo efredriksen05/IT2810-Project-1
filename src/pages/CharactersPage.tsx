@@ -118,11 +118,20 @@ export default function CharactersPage() {
   }
 
   function handleToggleFavorite(characterId: number) {
+    const isRemovingFavorite = favoriteCharacterIds.includes(characterId);
+    const isFavoritesFilterActive =
+      selectedFilters.favorite.includes("my favorites");
+    const isDisplayedCharacter = selectedCharacter?.id === characterId;
+
     setFavoriteCharacterIds((previousFavorites) =>
       previousFavorites.includes(characterId)
         ? previousFavorites.filter((id) => id !== characterId)
         : [...previousFavorites, characterId],
     );
+
+    if (isRemovingFavorite && isFavoritesFilterActive && isDisplayedCharacter) {
+      setSelectedCharacter(null);
+    }
   }
 
   // Changed with help from AI as it needed fitting for dropdown.
