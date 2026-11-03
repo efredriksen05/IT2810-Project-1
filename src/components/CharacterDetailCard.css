@@ -23,7 +23,7 @@
   box-sizing: border-box;
 
   color: white;
-  background: linear-gradient(90deg, #395105 30%, #82b70c 100%);
+  background: linear-gradient(90deg, #395105 30%, #4b6810);
 
   border: 1px solid rgba(76, 175, 80, 0.5);
   border-radius: 1.5rem;
@@ -162,7 +162,7 @@
 
 .info-field {
   background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.6);
+  color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   gap: 0.6rem;
@@ -244,7 +244,7 @@
 }
 
 .origin-section p {
-  color: rgba(255, 255, 255, 0.6);
+  color: #e5e7eb;
   font-size: smaller;
 }
 

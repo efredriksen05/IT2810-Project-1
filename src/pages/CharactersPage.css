@@ -68,6 +68,8 @@
 }
 
 .searchfield {
+  color: var(--text);
+  background-color: var(--bg);
   flex: 1;
   min-width: 0;
   height: 2.5rem;
@@ -78,6 +80,11 @@
   font: inherit;
 }
 
+.searchfield::placeholder {
+  color: #b8b8b8;
+  opacity: 1;
+}
+
 .search-button {
   min-height: 2.5rem;
   padding: 0 1.25rem;
@@ -85,6 +92,7 @@
   align-items: center;
   justify-content: center;
 
+  color: #000;
   background-color: #42b4ca;
   border: 0;
   border-left: 2px solid #3f3f3f;
@@ -95,7 +103,7 @@
 }
 
 .search-icon {
-  filter: brightness(0) invert(1);
+  filter: brightness(0);
 }
 
 .searchbar:focus-within {
