@@ -1,9 +1,10 @@
 .hero {
-  height: 50rem;
   background-color: black;
   color: white;
   overflow: hidden;
   border-radius: 0 0 50% 50% / 0 0 10% 10%;
+  padding-block: clamp(2rem, 8vh, 6rem);
+  box-sizing: border-box;
   display: flex;
 
   justify-content: center;
@@ -15,7 +16,7 @@
   justify-content: center;
   align-items: center;
   gap: 12%;
-  margin-top: 6rem;
+  margin-top: 0;
   margin-inline: 2rem;
 }
 
@@ -53,7 +54,7 @@
 
 @media (max-width: 700px) {
   .hero {
-    padding: clamp(4rem, 12vh, 8rem) 1.25rem;
+    padding: clamp(2rem, 6vh, 4rem) 1.25rem;
     border-radius: 0 0 50% 50% / 0 0 4% 4%;
     align-items: center;
   }
