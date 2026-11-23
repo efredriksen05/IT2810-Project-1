@@ -1,6 +1,6 @@
 import "./CharactersPage.css";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import CharacterCardSmall from "../components/CharacterCardSmall";
@@ -35,6 +35,7 @@ async function fetchCharacters(): Promise<Character[]> {
 }
 
 export default function CharactersPage() {
+  const charactersSectionRef = useRef<HTMLElement>(null);
   const { data: characters = [] } = useQuery({
     queryKey: ["characters"],
     queryFn: fetchCharacters,
@@ -112,8 +113,8 @@ export default function CharactersPage() {
       [category]: checked
         ? [...previousFilters[category], value]
         : previousFilters[category].filter(
-            (selectedValue) => selectedValue !== value,
-          ),
+          (selectedValue) => selectedValue !== value,
+        ),
     }));
   }
 
@@ -186,7 +187,12 @@ export default function CharactersPage() {
 
   return (
     <div className="content">
-      <section className="search-area" aria-label="Characters">
+      <section
+        ref={charactersSectionRef}
+        tabIndex={-1}
+        className="search-area"
+        aria-label="Characters"
+      >
         <Searchbar searchQuery={searchQuery} onSearchChange={setSearchQuery} />
         <div className="character-cards">
           {filteredCharacters.map((character) => (
@@ -219,6 +225,7 @@ export default function CharactersPage() {
           onNext={showNextCharacter}
           isFavorite={favoriteCharacterIds.includes(selectedCharacter.id)}
           onToggleFavorite={() => handleToggleFavorite(selectedCharacter.id)}
+          fallbackFocusRef={charactersSectionRef}
         />
       )}
     </div>

@@ -12,7 +12,7 @@ import UserRound from "../assets/user-round.svg";
 import X from "../assets/X.svg";
 import Star from "../assets/star.svg";
 import StarFilled from "../assets/star-filled.svg";
-import { useEffect } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 type CharacterDetailCardProps = {
   character: Character;
@@ -21,6 +21,7 @@ type CharacterDetailCardProps = {
   onNext: () => void;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+  fallbackFocusRef?: RefObject<HTMLElement | null>;
 };
 
 type Episode = {
@@ -55,7 +56,27 @@ export default function CharacterDetailCard({
   onNext,
   isFavorite,
   onToggleFavorite,
+  fallbackFocusRef,
 }: CharacterDetailCardProps) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const triggeringElement = document.activeElement;
+    closeButtonRef.current?.focus();
+
+    return () => {
+      if (
+        triggeringElement instanceof HTMLElement &&
+        triggeringElement.isConnected
+      ) {
+        triggeringElement.focus();
+      } else {
+        fallbackFocusRef?.current?.focus();
+      }
+    };
+  }, [fallbackFocusRef]);
+
   const { data: episodes = [] } = useQuery({
     queryKey: ["episodes", character.id],
     queryFn: () => fetchEpisodes(character),
@@ -65,7 +86,37 @@ export default function CharacterDetailCard({
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+
+      const buttons = Array.from(
+        dialog.querySelectorAll<HTMLButtonElement>(
+          "button:not(:disabled)",
+        ),
+      ).filter((button) => button.tabIndex >= 0);
+
+      const firstButton = buttons[0];
+      const lastButton = buttons[buttons.length - 1];
+
+      if (!firstButton || !lastButton) return;
+
+      const activeElement = document.activeElement;
+
+      if (!dialog.contains(activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? lastButton : firstButton).focus();
+      } else if (event.shiftKey && activeElement === firstButton) {
+        event.preventDefault();
+        lastButton.focus();
+      } else if (!event.shiftKey && activeElement === lastButton) {
+        event.preventDefault();
+        firstButton.focus();
       }
     };
 
@@ -77,6 +128,7 @@ export default function CharacterDetailCard({
 
   return (
     <div
+      ref={dialogRef}
       className="detail-overlay"
       role="dialog"
       aria-modal="true"
@@ -93,6 +145,7 @@ export default function CharacterDetailCard({
 
       <article className="detail-card">
         <button
+          ref={closeButtonRef}
           type="button"
           className="close-button"
           onClick={onClose}
@@ -117,9 +170,8 @@ export default function CharacterDetailCard({
               <img
                 src={isFavorite ? StarFilled : Star}
                 alt=""
-                className={`detail-star ${
-                  isFavorite ? "detail-star-favorite" : ""
-                }`}
+                className={`detail-star ${isFavorite ? "detail-star-favorite" : ""
+                  }`}
               />
             </button>
           </div>

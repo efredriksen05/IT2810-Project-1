@@ -210,6 +210,57 @@ describe("CharacterDetailCard", () => {
     expect(onPrevious).toHaveBeenCalledOnce();
   });
 
+  it("keeps Tab and Shift+Tab focus inside the dialog", async () => {
+    const user = userEvent.setup();
+
+    renderWithQueryClient(
+      <>
+        <button>Background control</button>
+        <CharacterDetailCard
+          character={mockCharacter}
+          onClose={vi.fn()}
+          onPrevious={vi.fn()}
+          onNext={vi.fn()}
+          isFavorite={false}
+          onToggleFavorite={vi.fn()}
+        />
+      </>,
+    );
+
+    const previousButton = screen.getByRole("button", {
+      name: "Previous character",
+    });
+    const nextButton = screen.getByRole("button", {
+      name: "Next character",
+    });
+
+    nextButton.focus();
+    await user.tab();
+    expect(previousButton).toHaveFocus();
+
+    await user.tab({ shift: true });
+    expect(nextButton).toHaveFocus();
+  });
+
+  it("focuses the close button when the dialog opens", () => {
+    renderWithQueryClient(
+      <CharacterDetailCard
+        character={mockCharacter}
+        onClose={vi.fn()}
+        onPrevious={vi.fn()}
+        onNext={vi.fn()}
+        isFavorite={false}
+        onToggleFavorite={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.getByRole("button", {
+        name: "Close character details",
+      }),
+    ).toHaveFocus();
+  });
+
   it("closes the detail card when 'esc' is pressed", () => {
     const onClose = vi.fn();
     renderWithQueryClient(
@@ -225,5 +276,119 @@ describe("CharacterDetailCard", () => {
     fireEvent.keyDown(window, { key: "Escape" });
 
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns focus to the triggering control when closed", async () => {
+    const user = userEvent.setup();
+
+    function TestPage() {
+      const [isOpen, setIsOpen] = React.useState(false);
+
+      return (
+        <>
+          <button onClick={() => setIsOpen(true)}>
+            Open character details
+          </button>
+          {isOpen && (
+            <CharacterDetailCard
+              character={mockCharacter}
+              onClose={() => setIsOpen(false)}
+              onPrevious={vi.fn()}
+              onNext={vi.fn()}
+              isFavorite={false}
+              onToggleFavorite={vi.fn()}
+            />
+          )}
+        </>
+      );
+    }
+
+    renderWithQueryClient(<TestPage />);
+
+    const trigger = screen.getByRole("button", {
+      name: "Open character details",
+    });
+
+    await user.click(trigger);
+
+    expect(
+      screen.getByRole("button", {
+        name: "Close character details",
+      }),
+    ).toHaveFocus();
+
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
+  it("focuses the fallback when the triggering control is removed", async () => {
+    const user = userEvent.setup();
+
+    function TestPage() {
+      const [isOpen, setIsOpen] = React.useState(false);
+      const [showTrigger, setShowTrigger] = React.useState(true);
+      const fallbackRef = React.useRef<HTMLElement>(null);
+
+      return (
+        <>
+          <section
+            ref={fallbackRef}
+            tabIndex={-1}
+            aria-label="Characters"
+          >
+            {showTrigger && (
+              <button onClick={() => setIsOpen(true)}>
+                Open character details
+              </button>
+            )}
+          </section>
+
+          {isOpen && (
+            <CharacterDetailCard
+              character={mockCharacter}
+              onClose={() => setIsOpen(false)}
+              onPrevious={vi.fn()}
+              onNext={vi.fn()}
+              isFavorite={true}
+              onToggleFavorite={() => setShowTrigger(false)}
+              fallbackFocusRef={fallbackRef}
+            />
+          )}
+        </>
+      );
+    }
+
+    renderWithQueryClient(<TestPage />);
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Open character details",
+      }),
+    );
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Remove Rick Sanchez from favorites",
+      }),
+    );
+
+    expect(
+      screen.queryByRole("button", {
+        name: "Open character details",
+      }),
+    ).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Close character details",
+      }),
+    );
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: "Characters" }),
+    ).toHaveFocus();
   });
 });

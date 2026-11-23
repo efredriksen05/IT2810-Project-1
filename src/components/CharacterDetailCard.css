@@ -252,6 +252,12 @@
   filter: none;
 }
 
+.detail-overlay button:focus-visible {
+  outline: 3px solid #42b4ca;
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
 @media (max-width: 750px) {
   .info-heading {
     width: 100%;
