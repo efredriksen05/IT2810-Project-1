@@ -52,7 +52,7 @@
   min-width: 0;
 }
 
-.character-cards > * {
+.character-cards>* {
   justify-self: center;
 }
 
@@ -177,6 +177,11 @@
 
   width: fit-content;
   cursor: pointer;
+}
+
+.search-area:focus-visible {
+  outline: 3px solid #42b4ca;
+  outline-offset: 4px;
 }
 
 @media (min-width: 768px) {
