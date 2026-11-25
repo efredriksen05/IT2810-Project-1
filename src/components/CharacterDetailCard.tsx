@@ -63,6 +63,8 @@ export default function CharacterDetailCard({
 
   useEffect(() => {
     const triggeringElement = document.activeElement;
+    const fallbackElement = fallbackFocusRef?.current;
+
     closeButtonRef.current?.focus();
 
     return () => {
@@ -71,8 +73,8 @@ export default function CharacterDetailCard({
         triggeringElement.isConnected
       ) {
         triggeringElement.focus();
-      } else {
-        fallbackFocusRef?.current?.focus();
+      } else if (fallbackElement?.isConnected) {
+        fallbackElement.focus();
       }
     };
   }, [fallbackFocusRef]);
@@ -154,84 +156,86 @@ export default function CharacterDetailCard({
           <img src={X} alt="" />
         </button>
 
-        <div className="detail-info-section">
-          <div className="info-heading">
-            <h2 id="character-detail-title">{character.name}</h2>
-            <button
-              type="button"
-              className="detail-favorite-button"
-              onClick={onToggleFavorite}
-              aria-label={
-                isFavorite
-                  ? `Remove ${character.name} from favorites`
-                  : `Add ${character.name} to favorites`
-              }
-            >
-              <img
-                src={isFavorite ? StarFilled : Star}
-                alt=""
-                className={`detail-star ${isFavorite ? "detail-star-favorite" : ""
-                  }`}
-              />
-            </button>
-          </div>
+        <div className="detail-scroll-content">
+          <div className="detail-info-section">
+            <div className="info-heading">
+              <h2 id="character-detail-title">{character.name}</h2>
+              <button
+                type="button"
+                className="detail-favorite-button"
+                onClick={onToggleFavorite}
+                aria-label={
+                  isFavorite
+                    ? `Remove ${character.name} from favorites`
+                    : `Add ${character.name} to favorites`
+                }
+              >
+                <img
+                  src={isFavorite ? StarFilled : Star}
+                  alt=""
+                  className={`detail-star ${isFavorite ? "detail-star-favorite" : ""
+                    }`}
+                />
+              </button>
+            </div>
 
-          <div className="character-facts">
-            <span
-              className={`info-field gender-${character.gender.toLowerCase()}`}
-            >
-              <span className="gender-symbol">
-                {character.gender === "Male" ? (
-                  <img src={Mars} alt="" />
-                ) : character.gender === "Female" ? (
-                  <img src={Venus} alt="" />
-                ) : (
-                  "⚪"
-                )}
+            <div className="character-facts">
+              <span
+                className={`info-field gender-${character.gender.toLowerCase()}`}
+              >
+                <span className="gender-symbol">
+                  {character.gender === "Male" ? (
+                    <img src={Mars} alt="" />
+                  ) : character.gender === "Female" ? (
+                    <img src={Venus} alt="" />
+                  ) : (
+                    "⚪"
+                  )}
+                </span>
+                {character.gender}
               </span>
-              {character.gender}
-            </span>
-            <span className="info-field">
-              <img src={UserRound} alt="" /> {character.species}
-            </span>
-            <span
-              className={`info-field status-${character.status.toLowerCase()}`}
-            >
-              ● {character.status}
-            </span>
-          </div>
-          <div className="origin-section">
-            <img src={Globe} alt="globe-icon" />
-            <div>
-              <p>Origin</p>
-              {character.origin.name}
+              <span className="info-field">
+                <img src={UserRound} alt="" /> {character.species}
+              </span>
+              <span
+                className={`info-field status-${character.status.toLowerCase()}`}
+              >
+                ● {character.status}
+              </span>
+            </div>
+            <div className="origin-section">
+              <img src={Globe} alt="globe-icon" />
+              <div>
+                <p>Origin</p>
+                {character.origin.name}
+              </div>
+            </div>
+
+            <div className="detail-episodes-section">
+              <div className="episodes-heading">
+                <h3>Episodes</h3>
+                <span className="info-field">{character.episode.length}</span>
+              </div>
+              <ul>
+                {episodes.map((episode) => (
+                  <li key={episode.id}>
+                    {episode.episode} - {episode.name}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          <div className="detail-episodes-section">
-            <div className="episodes-heading">
-              <h3>Episodes</h3>
-              <span className="info-field">{character.episode.length}</span>
+          <div className="detail-image-section">
+            <div className="detail-image-frame">
+              <img src={DetailCardShape} alt="" className="detail-card-shape" />
+
+              <img
+                src={character.image}
+                alt={character.name}
+                className="detail-character-image"
+              />
             </div>
-            <ul>
-              {episodes.map((episode) => (
-                <li key={episode.id}>
-                  {episode.episode} - {episode.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="detail-image-section">
-          <div className="detail-image-frame">
-            <img src={DetailCardShape} alt="" className="detail-card-shape" />
-
-            <img
-              src={character.image}
-              alt={character.name}
-              className="detail-character-image"
-            />
           </div>
         </div>
       </article>

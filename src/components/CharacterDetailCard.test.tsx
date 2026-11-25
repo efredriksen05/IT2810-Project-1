@@ -1,7 +1,7 @@
 import React from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import userEvent from "@testing-library/user-event";
 
@@ -39,8 +39,30 @@ function renderWithQueryClient(ui: React.ReactNode) {
   );
 }
 
+beforeEach(() => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => [
+        {
+          id: 1,
+          name: "Pilot",
+          episode: "S01E01",
+        },
+        {
+          id: 2,
+          name: "Lawnmower Dog",
+          episode: "S01E02",
+        },
+      ],
+    }),
+  );
+});
+
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
 });
 
 describe("CharacterDetailCard", () => {
@@ -125,25 +147,6 @@ describe("CharacterDetailCard", () => {
   });
 
   it("displays the character episodes", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => [
-          {
-            id: 1,
-            name: "Pilot",
-            episode: "S01E01",
-          },
-          {
-            id: 2,
-            name: "Lawnmower Dog",
-            episode: "S01E02",
-          },
-        ],
-      }),
-    );
-
     renderWithQueryClient(
       <CharacterDetailCard
         character={mockCharacter}
