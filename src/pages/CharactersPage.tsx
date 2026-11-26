@@ -113,8 +113,8 @@ export default function CharactersPage() {
       [category]: checked
         ? [...previousFilters[category], value]
         : previousFilters[category].filter(
-          (selectedValue) => selectedValue !== value,
-        ),
+            (selectedValue) => selectedValue !== value,
+          ),
     }));
   }
 

@@ -336,11 +336,7 @@ describe("CharacterDetailCard", () => {
 
       return (
         <>
-          <section
-            ref={fallbackRef}
-            tabIndex={-1}
-            aria-label="Characters"
-          >
+          <section ref={fallbackRef} tabIndex={-1} aria-label="Characters">
             {showTrigger && (
               <button onClick={() => setIsOpen(true)}>
                 Open character details
@@ -390,8 +386,6 @@ describe("CharacterDetailCard", () => {
     );
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("region", { name: "Characters" }),
-    ).toHaveFocus();
+    expect(screen.getByRole("region", { name: "Characters" })).toHaveFocus();
   });
 });

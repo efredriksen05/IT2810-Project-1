@@ -98,9 +98,7 @@ export default function CharacterDetailCard({
       if (!dialog) return;
 
       const buttons = Array.from(
-        dialog.querySelectorAll<HTMLButtonElement>(
-          "button:not(:disabled)",
-        ),
+        dialog.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"),
       ).filter((button) => button.tabIndex >= 0);
 
       const firstButton = buttons[0];
@@ -173,8 +171,9 @@ export default function CharacterDetailCard({
                 <img
                   src={isFavorite ? StarFilled : Star}
                   alt=""
-                  className={`detail-star ${isFavorite ? "detail-star-favorite" : ""
-                    }`}
+                  className={`detail-star ${
+                    isFavorite ? "detail-star-favorite" : ""
+                  }`}
                 />
               </button>
             </div>

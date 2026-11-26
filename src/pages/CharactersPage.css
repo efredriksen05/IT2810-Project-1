@@ -52,7 +52,7 @@
   min-width: 0;
 }
 
-.character-cards>* {
+.character-cards > * {
   justify-self: center;
 }
 
