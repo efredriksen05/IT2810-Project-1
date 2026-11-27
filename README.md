@@ -8,7 +8,7 @@ The webpage can be accessed through a virtual machine at:
 
 ## Overview
 
-This project collects and displays data from an external REST API for the popular TV show _Rick and Morty_. To demonstrate the application's functionality and navigation without using an unnecessarily large dataset, only the first page of characters is fetched from the API. Users can search for and filter characters using the search bar or filter menu. More detailed information about each character can be viewed by clicking the `Details` button. Each character card also has a star button that allows users to add characters to their favorites.
+This project collects and displays data from an external REST API for the popular TV show _Rick and Morty_. To demonstrate the application's functionality and navigation without using an unnecessarily large dataset, only the first page of characters is fetched from the API. Users can search for and filter characters using the search bar or filter menu, and clear all selected filters at once with the `Clear all filters` button. More detailed information about each character can be viewed by clicking the `Details` button. Each character card also has a star button that allows users to add characters to their favorites.
 
 The API documentation can be found here:
 
@@ -137,6 +137,7 @@ After the first submission we went through the feedback from the peer review and
 - **Performance:** the query client no longer refetches data when the window regains focus (#55), and the logo and favicon are compressed from 966 kB to 50 kB in total (#54).
 - **Design:** the hero section and the character cards are adjusted for mobile screens (#50).
 - **Documentation and deployment:** the README documents the build, deployment and testing, and `base` is set in `vite.config.ts` so the build works under `/project1/` (#42).
+- **Usability:** a `Clear all filters` button removes all selected filters at once. It is disabled when no filters are selected (#67).
 
 ## Use of AI
 
