@@ -91,13 +91,14 @@ We performed manual testing for responsiveness and user experience. On desktop, 
 
 The project was developed using the following technologies and tools:
 
-- React
-- Vite
-- TypeScript
-- TanStack Query
-- HTML and plain CSS
-- Vitest
-- Prettier
+- **React:** builds the user interface from components with state and props.
+- **TypeScript:** adds types to the code, for example for characters and episodes, so errors are caught before the app runs.
+- **Vite:** runs the development server and builds the app for production.
+- **TanStack Query:** fetches data from the Rick and Morty REST API and handles caching, loading and error states.
+- **HTML and plain CSS:** semantic HTML for structure and accessibility, and CSS with Flexbox, Grid and media queries for the responsive layout.
+- **Web Storage:** `localStorage` keeps favorites after the browser is closed, and `sessionStorage` keeps filters during page reloads.
+- **Vitest and React Testing Library:** run the tests and render components to test props, state and user interaction.
+- **ESLint and Prettier:** check code quality and keep the formatting consistent.
 
 ## Project structure
 
