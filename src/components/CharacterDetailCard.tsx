@@ -79,7 +79,12 @@ export default function CharacterDetailCard({
     };
   }, [fallbackFocusRef]);
 
-  const { data: episodes = [] } = useQuery({
+  const {
+    data: episodes = [],
+    isPending,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["episodes", character.id],
     queryFn: () => fetchEpisodes(character),
   });
@@ -215,13 +220,31 @@ export default function CharacterDetailCard({
                 <h3>Episodes</h3>
                 <span className="info-field">{character.episode.length}</span>
               </div>
-              <ul>
-                {episodes.map((episode) => (
-                  <li key={episode.id}>
-                    {episode.episode} - {episode.name}
-                  </li>
-                ))}
-              </ul>
+              {/* AI was used to create the loading and error states for episodes */}
+              {isPending ? (
+                <p className="episodes-message" role="status">
+                  Loading episodes...
+                </p>
+              ) : isError ? (
+                <div className="episodes-message" role="alert">
+                  <p>Could not load episodes.</p>
+                  <button
+                    type="button"
+                    className="retry-button"
+                    onClick={() => refetch()}
+                  >
+                    Try again
+                  </button>
+                </div>
+              ) : (
+                <ul>
+                  {episodes.map((episode) => (
+                    <li key={episode.id}>
+                      {episode.episode} - {episode.name}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
 
