@@ -27,6 +27,7 @@ it.each([
   "not-json",
   "null",
   "{}",
+  '{"favorite":"yes","gender":[],"species":[],"status":[]}',
   '{"favorite":[],"gender":[],"species":[],"status":[1]}',
 ])("falls back to default filters for stored value %s", (storedValue) => {
   sessionStorage.setItem("selectedFilters", storedValue);
