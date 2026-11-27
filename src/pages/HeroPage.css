@@ -26,6 +26,11 @@
   flex-shrink: 1;
 }
 
+.hero-title {
+  margin: 0;
+  line-height: 0;
+}
+
 .logo {
   width: 21rem;
   height: auto;
