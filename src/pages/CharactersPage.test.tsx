@@ -1,5 +1,5 @@
 import React from "react";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom/vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -255,6 +255,31 @@ describe("CharactersPage", () => {
     expect(screen.queryByText("Rick Sanchez")).not.toBeInTheDocument();
   });
 
+  it("shows all characters again when the filters are cleared", async () => {
+    const user = userEvent.setup();
+
+    mockFetch();
+
+    renderWithQueryClient(<CharactersPage />);
+
+    await screen.findByText("Rick Sanchez");
+
+    await user.click(screen.getAllByRole("checkbox", { name: "Female" })[0]);
+    expect(screen.queryByText("Rick Sanchez")).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getAllByRole("button", { name: "Clear all filters" })[0],
+    );
+
+    expect(screen.getByText("Rick Sanchez")).toBeInTheDocument();
+    expect(screen.getByText("Summer Smith")).toBeInTheDocument();
+    for (const checkbox of screen.getAllByRole("checkbox", {
+      name: "Female",
+    })) {
+      expect(checkbox).not.toBeChecked();
+    }
+  });
+
   it("adds a character to favorites", async () => {
     const user = userEvent.setup();
 
@@ -295,5 +320,170 @@ describe("CharactersPage", () => {
     expect(
       JSON.parse(localStorage.getItem("favoriteCharacterIds") ?? "[]"),
     ).toContain(1);
+  });
+
+  it.each([
+    { scenario: "one of two favorites", favoriteIds: [1, 2] },
+    { scenario: "the last favorite", favoriteIds: [1] },
+  ])("closes details when removing $scenario", async ({ favoriteIds }) => {
+    const user = userEvent.setup();
+    mockFetch();
+
+    localStorage.setItem("favoriteCharacterIds", JSON.stringify(favoriteIds));
+    sessionStorage.setItem(
+      "selectedFilters",
+      JSON.stringify({
+        favorite: ["my favorites"],
+        gender: [],
+        species: [],
+        status: [],
+      }),
+    );
+
+    renderWithQueryClient(<CharactersPage />);
+
+    await screen.findByText("Rick Sanchez");
+
+    await user.click(screen.getAllByRole("button", { name: "Details" })[0]);
+
+    const dialog = screen.getByRole("dialog");
+
+    expect(
+      within(dialog).getByRole("heading", { name: "Rick Sanchez" }),
+    ).toBeInTheDocument();
+
+    await user.click(
+      within(dialog).getByRole("button", {
+        name: "Remove Rick Sanchez from favorites",
+      }),
+    );
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByText("Rick Sanchez")).not.toBeInTheDocument();
+
+    if (favoriteIds.includes(2)) {
+      expect(screen.getByText("Summer Smith")).toBeInTheDocument();
+
+      await user.click(screen.getByRole("button", { name: "Details" }));
+
+      const remainingDialog = screen.getByRole("dialog");
+
+      expect(
+        within(remainingDialog).getByRole("heading", {
+          name: "Summer Smith",
+        }),
+      ).toBeInTheDocument();
+
+      for (const name of ["Next character", "Previous character"]) {
+        await user.click(within(remainingDialog).getByRole("button", { name }));
+
+        expect(
+          within(remainingDialog).getByRole("heading", {
+            name: "Summer Smith",
+          }),
+        ).toBeInTheDocument();
+      }
+    } else {
+      expect(screen.queryByText("Summer Smith")).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("button", { name: "Details" }),
+      ).not.toBeInTheDocument();
+    }
+  });
+
+  it("keeps details open when removing a favorite without the favorites filter", async () => {
+    const user = userEvent.setup();
+    mockFetch();
+
+    localStorage.setItem("favoriteCharacterIds", JSON.stringify([1]));
+
+    renderWithQueryClient(<CharactersPage />);
+
+    await screen.findByText("Rick Sanchez");
+
+    await user.click(screen.getAllByRole("button", { name: "Details" })[0]);
+
+    const dialog = screen.getByRole("dialog");
+
+    await user.click(
+      within(dialog).getByRole("button", {
+        name: "Remove Rick Sanchez from favorites",
+      }),
+    );
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole("heading", { name: "Rick Sanchez" }),
+    ).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole("button", {
+        name: "Add Rick Sanchez to favorites",
+      }),
+    ).toBeInTheDocument();
+
+    await user.click(
+      within(dialog).getByRole("button", { name: "Next character" }),
+    );
+
+    expect(
+      within(dialog).getByRole("heading", { name: "Summer Smith" }),
+    ).toBeInTheDocument();
+  });
+});
+
+// AI was used to write these tests for loading, error and empty states.
+describe("CharactersPage request states", () => {
+  it("shows a loading message while characters are being fetched", () => {
+    vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => {})));
+
+    renderWithQueryClient(<CharactersPage />);
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Loading characters...",
+    );
+  });
+
+  it("shows an error message and lets the user retry", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500 })
+      .mockResolvedValue({
+        ok: true,
+        json: async () => ({ results: mockCharacters }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    renderWithQueryClient(<CharactersPage />);
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Could not load characters.");
+    expect(
+      screen.queryByText("No characters match your search or filters."),
+    ).not.toBeInTheDocument();
+
+    await user.click(within(alert).getByRole("button", { name: "Try again" }));
+
+    expect(await screen.findByText("Rick Sanchez")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows an empty-result message when no characters match", async () => {
+    const user = userEvent.setup();
+    mockFetch();
+
+    renderWithQueryClient(<CharactersPage />);
+
+    await screen.findByText("Rick Sanchez");
+    await user.type(
+      screen.getByRole("searchbox", { name: "Search characters" }),
+      "Birdperson",
+    );
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "No characters match your search or filters.",
+    );
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });

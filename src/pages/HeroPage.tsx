@@ -1,5 +1,5 @@
 import HeroImage from "../assets/hero.png";
-import Logo from "../assets/logo.png";
+import Logo from "../assets/logo.webp";
 
 import "./HeroPage.css";
 
@@ -8,12 +8,18 @@ function HeroPage() {
     <header className="hero">
       <div className="hero-content">
         <div className="hero-text">
-          <img className="logo" src={Logo} alt="Rick and Morty" />
+          <h1 className="hero-title">
+            <img
+              className="logo"
+              src={Logo}
+              alt="Rick and Morty Character Explorer"
+            />
+          </h1>
 
           <p className="hero-description">
-            Explore every character in the TV universe Rick and Morty. Enter an
-            item name or keyword in the search bar to instantly narrow down the
-            results and find exactly what you're looking for.
+            Explore a selection of characters from the TV universe Rick and
+            Morty. Search by name or use the filters to narrow down the results,
+            and mark your favorites with a star.
           </p>
 
           <a

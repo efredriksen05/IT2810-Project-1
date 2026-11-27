@@ -1,9 +1,11 @@
 .hero {
-  height: 50rem;
   background-color: black;
   color: white;
   overflow: hidden;
   border-radius: 0 0 50% 50% / 0 0 10% 10%;
+  padding-block-start: 6rem;
+  padding-block-end: 13rem;
+  box-sizing: border-box;
   display: flex;
 
   justify-content: center;
@@ -15,13 +17,18 @@
   justify-content: center;
   align-items: center;
   gap: 12%;
-  margin-top: 6rem;
+  margin-top: 0;
   margin-inline: 2rem;
 }
 
 .hero-text {
   width: min(100%, 400px);
   flex-shrink: 1;
+}
+
+.hero-title {
+  margin: 0;
+  line-height: 0;
 }
 
 .logo {
@@ -40,7 +47,7 @@
   padding: 15px;
   display: block;
   background-color: #45b4ca;
-  color: white;
+  color: #000;
   border-radius: 18px;
   text-align: center;
   text-decoration: none;
@@ -53,7 +60,10 @@
 
 @media (max-width: 700px) {
   .hero {
-    padding: clamp(4rem, 12vh, 8rem) 1.25rem;
+    min-height: 100svh;
+    padding-block-start: clamp(5rem, 16svh, 8rem);
+    padding-block-end: 12rem;
+    padding-inline: 1.25rem;
     border-radius: 0 0 50% 50% / 0 0 4% 4%;
     align-items: center;
   }
@@ -65,7 +75,7 @@
   }
 
   .hero-content {
-    margin-top: 0;
+    margin-inline: 0;
   }
 
   .logo {
@@ -75,6 +85,11 @@
   .hero-description {
     margin: 30px 5px 40px;
     font-size: 16px;
+  }
+
+  .hero-button {
+    box-sizing: border-box;
+    width: 100%;
   }
 
   .hero-characters {
