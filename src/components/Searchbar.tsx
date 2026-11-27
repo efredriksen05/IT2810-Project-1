@@ -1,3 +1,4 @@
+import "./Searchbar.css";
 import SearchIcon from "../assets/search.svg";
 
 //Values recived from CharactersPage as props
