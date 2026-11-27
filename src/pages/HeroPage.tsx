@@ -1,5 +1,5 @@
 import HeroImage from "../assets/hero.png";
-import Logo from "../assets/logo.png";
+import Logo from "../assets/logo.webp";
 
 import "./HeroPage.css";
 
