@@ -68,3 +68,26 @@ h2 {
 p {
   margin: 0;
 }
+
+.retry-button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+
+  color: #000;
+  background-color: #42b4ca;
+  border: 0;
+  border-radius: 0.5rem;
+
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  background-color: #369bad;
+}
+
+.retry-button:focus-visible {
+  outline: 3px solid #42b4ca;
+  outline-offset: 3px;
+}
