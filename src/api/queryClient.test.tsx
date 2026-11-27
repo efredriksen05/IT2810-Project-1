@@ -3,7 +3,7 @@ import "@testing-library/jest-dom/vitest";
 import { QueryClientProvider, focusManager } from "@tanstack/react-query";
 import { afterEach, expect, it, vi } from "vitest";
 
-import CharactersPage from "./pages/CharactersPage";
+import CharactersPage from "../pages/CharactersPage";
 import { createQueryClient } from "./queryClient";
 
 // AI was used to create this test file
