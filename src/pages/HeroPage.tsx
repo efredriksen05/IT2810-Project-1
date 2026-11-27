@@ -17,9 +17,9 @@ function HeroPage() {
           </h1>
 
           <p className="hero-description">
-            Explore every character in the TV universe Rick and Morty. Enter an
-            item name or keyword in the search bar to instantly narrow down the
-            results and find exactly what you're looking for.
+            Explore a selection of characters from the TV universe Rick and
+            Morty. Search by name or use the filters to narrow down the results,
+            and mark your favorites with a star.
           </p>
 
           <a
