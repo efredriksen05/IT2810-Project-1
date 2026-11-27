@@ -146,6 +146,14 @@
   list-style: none;
 }
 
+.episodes-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
 .detail-episodes-section li {
   margin-bottom: 0.4rem;
   padding: 0.5rem;
