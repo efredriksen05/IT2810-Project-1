@@ -38,7 +38,12 @@ async function fetchCharacters(): Promise<Character[]> {
 
 export default function CharactersPage() {
   const charactersSectionRef = useRef<HTMLElement>(null);
-  const { data: characters = [] } = useQuery({
+  const {
+    data: characters = [],
+    isPending,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["characters"],
     queryFn: fetchCharacters,
   });
@@ -98,6 +103,58 @@ export default function CharactersPage() {
     ));
   }
 
+  // AI was used to create the loading, error and empty-result states.
+  function renderCharacterList() {
+    if (isPending) {
+      return (
+        <p className="status-message" role="status">
+          Loading characters...
+        </p>
+      );
+    }
+
+    if (isError) {
+      return (
+        <div className="status-message" role="alert">
+          <p>
+            Could not load characters. Check your internet connection and try
+            again.
+          </p>
+          <button
+            type="button"
+            className="retry-button"
+            onClick={() => refetch()}
+          >
+            Try again
+          </button>
+        </div>
+      );
+    }
+
+    if (filteredCharacters.length === 0) {
+      return (
+        <p className="status-message" role="status">
+          No characters match your search or filters.
+        </p>
+      );
+    }
+
+    return (
+      <div className="character-cards">
+        {filteredCharacters.map((character) => (
+          <CharacterCardSmall
+            key={character.id}
+            name={character.name}
+            image={character.image}
+            isFavorite={favoriteCharacterIds.includes(character.id)}
+            onToggleFavorite={() => handleToggleFavorite(character.id)}
+            onDetails={() => setSelectedCharacter(character)}
+          />
+        ))}
+      </div>
+    );
+  }
+
   function showPreviousCharacter() {
     if (!selectedCharacter) return;
 
@@ -137,18 +194,7 @@ export default function CharactersPage() {
         aria-label="Characters"
       >
         <Searchbar searchQuery={searchQuery} onSearchChange={setSearchQuery} />
-        <div className="character-cards">
-          {filteredCharacters.map((character) => (
-            <CharacterCardSmall
-              key={character.id}
-              name={character.name}
-              image={character.image}
-              isFavorite={favoriteCharacterIds.includes(character.id)}
-              onToggleFavorite={() => handleToggleFavorite(character.id)}
-              onDetails={() => setSelectedCharacter(character)}
-            />
-          ))}
-        </div>
+        {renderCharacterList()}
       </section>
       <aside className="filter-area" aria-label="Character filters">
         <details className="filter-dropdown">
