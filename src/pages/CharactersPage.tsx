@@ -8,10 +8,9 @@ import CharacterFilters from "../components/CharacterFilters";
 import Searchbar from "../components/Searchbar";
 
 import { useCharacterFilters } from "../hooks/useCharacterFilters";
+import { useCharacterNavigation } from "../hooks/useCharacterNavigation";
 import { useCharacters } from "../hooks/useCharacters";
 import { useFavorites } from "../hooks/useFavorites";
-
-import type { Character } from "../types/Character";
 
 import { filterCharacters } from "../utils/filterCharacters";
 
@@ -23,9 +22,6 @@ export default function CharactersPage() {
     isError,
     refetch,
   } = useCharacters();
-  const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(
-    null,
-  );
   const [searchQuery, setSearchQuery] = useState("");
   const { selectedFilters, updateFilter } = useCharacterFilters();
   const { favoriteCharacterIds, toggleFavorite } = useFavorites();
@@ -36,6 +32,13 @@ export default function CharactersPage() {
     selectedFilters,
     favoriteCharacterIds,
   );
+  const {
+    selectedCharacter,
+    openCharacter,
+    closeCharacter,
+    showPreviousCharacter,
+    showNextCharacter,
+  } = useCharacterNavigation(filteredCharacters);
 
   function handleToggleFavorite(characterId: number) {
     const isRemovingFavorite = favoriteCharacterIds.includes(characterId);
@@ -46,7 +49,7 @@ export default function CharactersPage() {
     toggleFavorite(characterId);
 
     if (isRemovingFavorite && isFavoritesFilterActive && isDisplayedCharacter) {
-      setSelectedCharacter(null);
+      closeCharacter();
     }
   }
 
@@ -95,41 +98,11 @@ export default function CharactersPage() {
             image={character.image}
             isFavorite={favoriteCharacterIds.includes(character.id)}
             onToggleFavorite={() => handleToggleFavorite(character.id)}
-            onDetails={() => setSelectedCharacter(character)}
+            onDetails={() => openCharacter(character)}
           />
         ))}
       </div>
     );
-  }
-
-  function showPreviousCharacter() {
-    if (!selectedCharacter) return;
-
-    const currentIndex = filteredCharacters.findIndex(
-      (character) => character.id === selectedCharacter.id,
-    );
-
-    if (currentIndex === -1) return;
-
-    const previousIndex =
-      currentIndex === 0 ? filteredCharacters.length - 1 : currentIndex - 1;
-
-    setSelectedCharacter(filteredCharacters[previousIndex]);
-  }
-
-  function showNextCharacter() {
-    if (!selectedCharacter) return;
-
-    const currentIndex = filteredCharacters.findIndex(
-      (character) => character.id === selectedCharacter.id,
-    );
-
-    if (currentIndex === -1) return;
-
-    const nextIndex =
-      currentIndex === filteredCharacters.length - 1 ? 0 : currentIndex + 1;
-
-    setSelectedCharacter(filteredCharacters[nextIndex]);
   }
 
   return (
@@ -150,7 +123,7 @@ export default function CharactersPage() {
       {selectedCharacter && (
         <CharacterDetailCard
           character={selectedCharacter}
-          onClose={() => setSelectedCharacter(null)}
+          onClose={closeCharacter}
           onPrevious={showPreviousCharacter}
           onNext={showNextCharacter}
           isFavorite={favoriteCharacterIds.includes(selectedCharacter.id)}
