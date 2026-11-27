@@ -10,7 +10,10 @@ export function useFavorites() {
 
       if (storedFavorites) {
         try {
-          return JSON.parse(storedFavorites);
+          const favorites: unknown = JSON.parse(storedFavorites);
+          if (Array.isArray(favorites) && favorites.every(Number.isInteger)) {
+            return favorites;
+          }
         } catch {
           return [];
         }

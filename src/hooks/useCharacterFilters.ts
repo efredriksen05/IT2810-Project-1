@@ -14,6 +14,19 @@ const defaultFilters: SelectedFilters = {
   status: [],
 };
 
+function isSelectedFilters(value: unknown): value is SelectedFilters {
+  if (typeof value !== "object" || value === null) return false;
+
+  const filters = value as Record<string, unknown>;
+  return Object.keys(defaultFilters).every((category) => {
+    const selections = filters[category];
+    return (
+      Array.isArray(selections) &&
+      selections.every((selection) => typeof selection === "string")
+    );
+  });
+}
+
 // AI was used to extract the filter state and persistence into this hook.
 export function useCharacterFilters() {
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>(
@@ -22,7 +35,8 @@ export function useCharacterFilters() {
 
       if (storedFilters) {
         try {
-          return JSON.parse(storedFilters);
+          const filters: unknown = JSON.parse(storedFilters);
+          return isSelectedFilters(filters) ? filters : defaultFilters;
         } catch {
           return defaultFilters;
         }
