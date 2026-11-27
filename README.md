@@ -1,4 +1,4 @@
-# T12 - Project - 1 - Rick and Morty character explorer
+# T12-Project-1: Rick and Morty character explorer
 
 ## Virtual machine
 
