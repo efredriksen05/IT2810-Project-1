@@ -388,4 +388,37 @@ describe("CharacterDetailCard", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Characters" })).toHaveFocus();
   });
+
+  // AI was used to write these accessibility tests.
+  it("only exposes the character image to assistive technology", () => {
+    renderWithQueryClient(
+      <CharacterDetailCard
+        character={mockCharacter}
+        onClose={vi.fn()}
+        onPrevious={vi.fn()}
+        onNext={vi.fn()}
+        isFavorite={false}
+        onToggleFavorite={vi.fn()}
+      />,
+    );
+
+    const images = screen.getAllByRole("img");
+    expect(images).toHaveLength(1);
+    expect(images[0]).toHaveAccessibleName("Rick Sanchez");
+  });
+
+  it("hides the unknown gender symbol from screen readers", () => {
+    renderWithQueryClient(
+      <CharacterDetailCard
+        character={{ ...mockCharacter, gender: "unknown" }}
+        onClose={vi.fn()}
+        onPrevious={vi.fn()}
+        onNext={vi.fn()}
+        isFavorite={false}
+        onToggleFavorite={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText("⚪")).toHaveAttribute("aria-hidden", "true");
+  });
 });
