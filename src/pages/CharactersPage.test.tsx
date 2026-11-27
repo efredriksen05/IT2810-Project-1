@@ -255,6 +255,31 @@ describe("CharactersPage", () => {
     expect(screen.queryByText("Rick Sanchez")).not.toBeInTheDocument();
   });
 
+  it("shows all characters again when the filters are cleared", async () => {
+    const user = userEvent.setup();
+
+    mockFetch();
+
+    renderWithQueryClient(<CharactersPage />);
+
+    await screen.findByText("Rick Sanchez");
+
+    await user.click(screen.getAllByRole("checkbox", { name: "Female" })[0]);
+    expect(screen.queryByText("Rick Sanchez")).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getAllByRole("button", { name: "Clear all filters" })[0],
+    );
+
+    expect(screen.getByText("Rick Sanchez")).toBeInTheDocument();
+    expect(screen.getByText("Summer Smith")).toBeInTheDocument();
+    for (const checkbox of screen.getAllByRole("checkbox", {
+      name: "Female",
+    })) {
+      expect(checkbox).not.toBeChecked();
+    }
+  });
+
   it("adds a character to favorites", async () => {
     const user = userEvent.setup();
 

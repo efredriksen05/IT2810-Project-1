@@ -65,5 +65,9 @@ export function useCharacterFilters() {
     }));
   }
 
-  return { selectedFilters, updateFilter };
+  function clearFilters() {
+    setSelectedFilters(defaultFilters);
+  }
+
+  return { selectedFilters, updateFilter, clearFilters };
 }

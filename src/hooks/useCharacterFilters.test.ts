@@ -60,3 +60,21 @@ it("persists selecting and clearing a filter", () => {
     JSON.stringify({ favorite: [], gender: [], species: [], status: [] }),
   );
 });
+
+it("clears all selected filters and saves the cleared state", () => {
+  const { result } = renderHook(useCharacterFilters);
+
+  act(() => result.current.updateFilter("gender", "female", true));
+  act(() => result.current.updateFilter("species", "human", true));
+  act(() => result.current.clearFilters());
+
+  expect(result.current.selectedFilters).toEqual({
+    favorite: [],
+    gender: [],
+    species: [],
+    status: [],
+  });
+  expect(sessionStorage.getItem("selectedFilters")).toBe(
+    JSON.stringify({ favorite: [], gender: [], species: [], status: [] }),
+  );
+});
