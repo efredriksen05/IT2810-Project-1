@@ -1,18 +1,20 @@
 import "./CharactersPage.css";
 
-import { useEffect, useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import CharacterCardSmall from "../components/CharacterCardSmall";
 import CharacterDetailCard from "../components/CharacterDetailCard";
 import Searchbar from "../components/Searchbar";
 
+import { useCharacterFilters } from "../hooks/useCharacterFilters";
+import { useFavorites } from "../hooks/useFavorites";
+
 import type { Character } from "../types/Character";
 
 import {
   filterCharacters,
   type FilterCategory,
-  type SelectedFilters,
 } from "../utils/filterCharacters";
 
 const filters: { title: string; key: FilterCategory; options: string[] }[] = [
@@ -44,57 +46,8 @@ export default function CharactersPage() {
     null,
   );
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>(
-    () => {
-      const storedFilters = sessionStorage.getItem("selectedFilters");
-
-      if (storedFilters) {
-        try {
-          return JSON.parse(storedFilters);
-        } catch {
-          return {
-            favorite: [],
-            gender: [],
-            species: [],
-            status: [],
-          };
-        }
-      }
-      return {
-        favorite: [],
-        gender: [],
-        species: [],
-        status: [],
-      };
-    },
-  );
-
-  const [favoriteCharacterIds, setFavoriteCharacterIds] = useState<number[]>(
-    () => {
-      const storedFavorites = localStorage.getItem("favoriteCharacterIds");
-
-      if (storedFavorites) {
-        try {
-          return JSON.parse(storedFavorites);
-        } catch {
-          return [];
-        }
-      }
-
-      return [];
-    },
-  );
-
-  useEffect(() => {
-    sessionStorage.setItem("selectedFilters", JSON.stringify(selectedFilters));
-  }, [selectedFilters]);
-
-  useEffect(() => {
-    localStorage.setItem(
-      "favoriteCharacterIds",
-      JSON.stringify(favoriteCharacterIds),
-    );
-  }, [favoriteCharacterIds]);
+  const { selectedFilters, updateFilter } = useCharacterFilters();
+  const { favoriteCharacterIds, toggleFavorite } = useFavorites();
 
   const filteredCharacters = filterCharacters(
     characters,
@@ -103,32 +56,13 @@ export default function CharactersPage() {
     favoriteCharacterIds,
   );
 
-  function handleFilterChange(
-    category: FilterCategory,
-    value: string,
-    checked: boolean,
-  ) {
-    setSelectedFilters((previousFilters) => ({
-      ...previousFilters,
-      [category]: checked
-        ? [...previousFilters[category], value]
-        : previousFilters[category].filter(
-            (selectedValue) => selectedValue !== value,
-          ),
-    }));
-  }
-
   function handleToggleFavorite(characterId: number) {
     const isRemovingFavorite = favoriteCharacterIds.includes(characterId);
     const isFavoritesFilterActive =
       selectedFilters.favorite.includes("my favorites");
     const isDisplayedCharacter = selectedCharacter?.id === characterId;
 
-    setFavoriteCharacterIds((previousFavorites) =>
-      previousFavorites.includes(characterId)
-        ? previousFavorites.filter((id) => id !== characterId)
-        : [...previousFavorites, characterId],
-    );
+    toggleFavorite(characterId);
 
     if (isRemovingFavorite && isFavoritesFilterActive && isDisplayedCharacter) {
       setSelectedCharacter(null);
@@ -150,7 +84,7 @@ export default function CharactersPage() {
                 option.toLowerCase(),
               )}
               onChange={(event) =>
-                handleFilterChange(
+                updateFilter(
                   filter.key,
                   event.target.value,
                   event.target.checked,
