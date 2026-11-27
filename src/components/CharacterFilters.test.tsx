@@ -21,7 +21,11 @@ afterEach(() => {
 describe("CharacterFilters", () => {
   it("renders a group for each filter category", () => {
     render(
-      <CharacterFilters selectedFilters={noFilters} onFilterChange={vi.fn()} />,
+      <CharacterFilters
+        selectedFilters={noFilters}
+        onFilterChange={vi.fn()}
+        onClearFilters={vi.fn()}
+      />,
     );
 
     // The options are rendered once for the mobile dropdown and once for the
@@ -36,6 +40,7 @@ describe("CharacterFilters", () => {
       <CharacterFilters
         selectedFilters={{ ...noFilters, gender: ["female"] }}
         onFilterChange={vi.fn()}
+        onClearFilters={vi.fn()}
       />,
     );
 
@@ -57,6 +62,7 @@ describe("CharacterFilters", () => {
       <CharacterFilters
         selectedFilters={noFilters}
         onFilterChange={onFilterChange}
+        onClearFilters={vi.fn()}
       />,
     );
 
@@ -73,6 +79,7 @@ describe("CharacterFilters", () => {
       <CharacterFilters
         selectedFilters={{ ...noFilters, favorite: ["my favorites"] }}
         onFilterChange={onFilterChange}
+        onClearFilters={vi.fn()}
       />,
     );
 
@@ -91,7 +98,11 @@ describe("CharacterFilters", () => {
     const user = userEvent.setup();
 
     render(
-      <CharacterFilters selectedFilters={noFilters} onFilterChange={vi.fn()} />,
+      <CharacterFilters
+        selectedFilters={noFilters}
+        onFilterChange={vi.fn()}
+        onClearFilters={vi.fn()}
+      />,
     );
 
     const dropdown = screen.getByText("Filters").closest("details");
@@ -100,5 +111,44 @@ describe("CharacterFilters", () => {
     await user.click(screen.getByText("Filters"));
 
     expect(dropdown).toHaveAttribute("open");
+  });
+
+  it("disables the clear button when no filters are selected", () => {
+    render(
+      <CharacterFilters
+        selectedFilters={noFilters}
+        onFilterChange={vi.fn()}
+        onClearFilters={vi.fn()}
+      />,
+    );
+
+    for (const button of screen.getAllByRole("button", {
+      name: "Clear all filters",
+    })) {
+      expect(button).toBeDisabled();
+    }
+  });
+
+  it("calls onClearFilters when the clear button is clicked", async () => {
+    const user = userEvent.setup();
+    const onClearFilters = vi.fn();
+
+    render(
+      <CharacterFilters
+        selectedFilters={{ ...noFilters, status: ["dead"] }}
+        onFilterChange={vi.fn()}
+        onClearFilters={onClearFilters}
+      />,
+    );
+
+    const clearButtons = screen.getAllByRole("button", {
+      name: "Clear all filters",
+    });
+    expect(clearButtons).toHaveLength(2);
+    expect(clearButtons[0]).toBeEnabled();
+
+    await user.click(clearButtons[0]);
+
+    expect(onClearFilters).toHaveBeenCalledTimes(1);
   });
 });

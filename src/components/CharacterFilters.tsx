@@ -12,6 +12,7 @@ type CharacterFiltersProps = {
     value: string,
     checked: boolean,
   ) => void;
+  onClearFilters: () => void;
 };
 
 const filters: { title: string; key: FilterCategory; options: string[] }[] = [
@@ -24,34 +25,51 @@ const filters: { title: string; key: FilterCategory; options: string[] }[] = [
 export default function CharacterFilters({
   selectedFilters,
   onFilterChange,
+  onClearFilters,
 }: CharacterFiltersProps) {
+  const hasSelectedFilters = Object.values(selectedFilters).some(
+    (selections) => selections.length > 0,
+  );
+
   // Changed with help from AI as it needed fitting for dropdown.
   function renderFilterOptions() {
-    return filters.map((filter) => (
-      <fieldset key={filter.title} className="filter-group">
-        <legend>{filter.title}</legend>
-        {filter.options.map((option) => (
-          <label key={option} className="checkbox-option">
-            <input
-              type="checkbox"
-              name={filter.key}
-              value={option.toLowerCase()}
-              checked={selectedFilters[filter.key].includes(
-                option.toLowerCase(),
-              )}
-              onChange={(event) =>
-                onFilterChange(
-                  filter.key,
-                  event.target.value,
-                  event.target.checked,
-                )
-              }
-            />{" "}
-            {option}
-          </label>
+    return (
+      <>
+        {filters.map((filter) => (
+          <fieldset key={filter.title} className="filter-group">
+            <legend>{filter.title}</legend>
+            {filter.options.map((option) => (
+              <label key={option} className="checkbox-option">
+                <input
+                  type="checkbox"
+                  name={filter.key}
+                  value={option.toLowerCase()}
+                  checked={selectedFilters[filter.key].includes(
+                    option.toLowerCase(),
+                  )}
+                  onChange={(event) =>
+                    onFilterChange(
+                      filter.key,
+                      event.target.value,
+                      event.target.checked,
+                    )
+                  }
+                />{" "}
+                {option}
+              </label>
+            ))}
+          </fieldset>
         ))}
-      </fieldset>
-    ));
+        <button
+          type="button"
+          className="clear-filters-button"
+          onClick={onClearFilters}
+          disabled={!hasSelectedFilters}
+        >
+          Clear all filters
+        </button>
+      </>
+    );
   }
 
   // The options are rendered twice: as a dropdown on small screens and as a

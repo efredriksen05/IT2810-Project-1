@@ -27,7 +27,7 @@ export default function CharactersPage() {
     null,
   );
   const [searchQuery, setSearchQuery] = useState("");
-  const { selectedFilters, updateFilter } = useCharacterFilters();
+  const { selectedFilters, updateFilter, clearFilters } = useCharacterFilters();
   const { favoriteCharacterIds, toggleFavorite } = useFavorites();
 
   const filteredCharacters = filterCharacters(
@@ -146,6 +146,7 @@ export default function CharactersPage() {
       <CharacterFilters
         selectedFilters={selectedFilters}
         onFilterChange={updateFilter}
+        onClearFilters={clearFilters}
       />
       {selectedCharacter && (
         <CharacterDetailCard
