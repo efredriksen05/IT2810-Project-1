@@ -405,3 +405,60 @@ describe("CharactersPage", () => {
     ).toBeInTheDocument();
   });
 });
+
+// AI was used to write these tests for loading, error and empty states.
+describe("CharactersPage request states", () => {
+  it("shows a loading message while characters are being fetched", () => {
+    vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => {})));
+
+    renderWithQueryClient(<CharactersPage />);
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Loading characters...",
+    );
+  });
+
+  it("shows an error message and lets the user retry", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500 })
+      .mockResolvedValue({
+        ok: true,
+        json: async () => ({ results: mockCharacters }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    renderWithQueryClient(<CharactersPage />);
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Could not load characters.");
+    expect(
+      screen.queryByText("No characters match your search or filters."),
+    ).not.toBeInTheDocument();
+
+    await user.click(within(alert).getByRole("button", { name: "Try again" }));
+
+    expect(await screen.findByText("Rick Sanchez")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows an empty-result message when no characters match", async () => {
+    const user = userEvent.setup();
+    mockFetch();
+
+    renderWithQueryClient(<CharactersPage />);
+
+    await screen.findByText("Rick Sanchez");
+    await user.type(
+      screen.getByRole("searchbox", { name: "Search characters" }),
+      "Birdperson",
+    );
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "No characters match your search or filters.",
+    );
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+});

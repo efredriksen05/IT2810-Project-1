@@ -388,4 +388,54 @@ describe("CharacterDetailCard", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Characters" })).toHaveFocus();
   });
+
+  // AI was used to write these tests for loading and error states.
+  it("shows a loading message while episodes are being fetched", () => {
+    vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => {})));
+
+    renderWithQueryClient(
+      <CharacterDetailCard
+        character={mockCharacter}
+        onClose={vi.fn()}
+        onPrevious={vi.fn()}
+        onNext={vi.fn()}
+        isFavorite={false}
+        onToggleFavorite={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole("status")).toHaveTextContent("Loading episodes...");
+  });
+
+  it("shows an error message for episodes and lets the user retry", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500 })
+      .mockResolvedValue({
+        ok: true,
+        json: async () => [{ id: 1, name: "Pilot", episode: "S01E01" }],
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    renderWithQueryClient(
+      <CharacterDetailCard
+        character={mockCharacter}
+        onClose={vi.fn()}
+        onPrevious={vi.fn()}
+        onNext={vi.fn()}
+        isFavorite={false}
+        onToggleFavorite={vi.fn()}
+      />,
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not load episodes.",
+    );
+
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+
+    expect(await screen.findByText("S01E01 - Pilot")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
 });
