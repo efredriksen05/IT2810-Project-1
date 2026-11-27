@@ -55,6 +55,7 @@
 
 @media (max-width: 700px) {
   .hero {
+    min-height: 100svh;
     padding-block-start: clamp(5rem, 16svh, 8rem);
     padding-block-end: 12rem;
     padding-inline: 1.25rem;
