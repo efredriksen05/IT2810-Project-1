@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 
 import CharacterCardSmall from "../components/CharacterCardSmall";
 import CharacterDetailCard from "../components/CharacterDetailCard";
+import CharacterFilters from "../components/CharacterFilters";
 import Searchbar from "../components/Searchbar";
 
 import { useCharacterFilters } from "../hooks/useCharacterFilters";
@@ -12,17 +13,7 @@ import { useFavorites } from "../hooks/useFavorites";
 
 import type { Character } from "../types/Character";
 
-import {
-  filterCharacters,
-  type FilterCategory,
-} from "../utils/filterCharacters";
-
-const filters: { title: string; key: FilterCategory; options: string[] }[] = [
-  { title: "Favorites", key: "favorite", options: ["My favorites"] },
-  { title: "Gender", key: "gender", options: ["Female", "Male", "Unknown"] },
-  { title: "Species", key: "species", options: ["Human", "Alien", "Unknown"] },
-  { title: "Status", key: "status", options: ["Alive", "Dead", "Unknown"] },
-];
+import { filterCharacters } from "../utils/filterCharacters";
 
 export default function CharactersPage() {
   const charactersSectionRef = useRef<HTMLElement>(null);
@@ -57,35 +48,6 @@ export default function CharactersPage() {
     if (isRemovingFavorite && isFavoritesFilterActive && isDisplayedCharacter) {
       setSelectedCharacter(null);
     }
-  }
-
-  // Changed with help from AI as it needed fitting for dropdown.
-  function renderFilterOptions() {
-    return filters.map((filter) => (
-      <fieldset key={filter.title} className="filter-group">
-        <legend>{filter.title}</legend>
-        {filter.options.map((option) => (
-          <label key={option} className="checkbox-option">
-            <input
-              type="checkbox"
-              name={filter.key}
-              value={option.toLowerCase()}
-              checked={selectedFilters[filter.key].includes(
-                option.toLowerCase(),
-              )}
-              onChange={(event) =>
-                updateFilter(
-                  filter.key,
-                  event.target.value,
-                  event.target.checked,
-                )
-              }
-            />{" "}
-            {option}
-          </label>
-        ))}
-      </fieldset>
-    ));
   }
 
   // AI was used to create the loading, error and empty-result states.
@@ -181,16 +143,10 @@ export default function CharactersPage() {
         <Searchbar searchQuery={searchQuery} onSearchChange={setSearchQuery} />
         {renderCharacterList()}
       </section>
-      <aside className="filter-area" aria-label="Character filters">
-        <details className="filter-dropdown">
-          <summary>
-            Filters
-            <span className="filter-dropdown-icon" aria-hidden="true" />
-          </summary>
-          <div className="filter-options">{renderFilterOptions()}</div>
-        </details>
-        <div className="filter-sidebar">{renderFilterOptions()}</div>
-      </aside>
+      <CharacterFilters
+        selectedFilters={selectedFilters}
+        onFilterChange={updateFilter}
+      />
       {selectedCharacter && (
         <CharacterDetailCard
           character={selectedCharacter}
