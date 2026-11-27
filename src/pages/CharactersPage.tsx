@@ -1,13 +1,13 @@
 import "./CharactersPage.css";
 
 import { useState, useRef } from "react";
-import { useQuery } from "@tanstack/react-query";
 
 import CharacterCardSmall from "../components/CharacterCardSmall";
 import CharacterDetailCard from "../components/CharacterDetailCard";
 import Searchbar from "../components/Searchbar";
 
 import { useCharacterFilters } from "../hooks/useCharacterFilters";
+import { useCharacters } from "../hooks/useCharacters";
 import { useFavorites } from "../hooks/useFavorites";
 
 import type { Character } from "../types/Character";
@@ -24,18 +24,6 @@ const filters: { title: string; key: FilterCategory; options: string[] }[] = [
   { title: "Status", key: "status", options: ["Alive", "Dead", "Unknown"] },
 ];
 
-// AI was used to create the fetchCharacters function
-async function fetchCharacters(): Promise<Character[]> {
-  const response = await fetch("https://rickandmortyapi.com/api/character");
-
-  if (!response.ok) {
-    throw new Error(`Could not fetch characters: ${response.status}`);
-  }
-
-  const data = await response.json();
-  return data.results;
-}
-
 export default function CharactersPage() {
   const charactersSectionRef = useRef<HTMLElement>(null);
   const {
@@ -43,10 +31,7 @@ export default function CharactersPage() {
     isPending,
     isError,
     refetch,
-  } = useQuery({
-    queryKey: ["characters"],
-    queryFn: fetchCharacters,
-  });
+  } = useCharacters();
   const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(
     null,
   );
