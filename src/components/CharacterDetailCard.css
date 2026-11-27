@@ -62,7 +62,13 @@
 
 .character-facts {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.character-facts .info-field {
+  align-items: center;
+  white-space: nowrap;
 }
 
 .detail-info-section h2 {
