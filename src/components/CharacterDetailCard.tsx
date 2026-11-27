@@ -1,7 +1,7 @@
 import "./CharacterDetailCard.css";
-import { useQuery } from "@tanstack/react-query";
 
 import type { Character } from "../types/Character";
+import { useEpisodes } from "../hooks/useEpisodes";
 import DetailCardShape from "../assets/detail-card-shape.svg";
 import Mars from "../assets/mars.svg";
 import Venus from "../assets/venus.svg";
@@ -23,31 +23,6 @@ type CharacterDetailCardProps = {
   onToggleFavorite: () => void;
   fallbackFocusRef?: RefObject<HTMLElement | null>;
 };
-
-type Episode = {
-  id: number;
-  name: string;
-  episode: string;
-};
-
-// AI was used to create the fetchEpisodes function
-async function fetchEpisodes(character: Character): Promise<Episode[]> {
-  const episodeIds = character.episode
-    .map((episodeUrl) => episodeUrl.split("/").pop())
-    .join(",");
-
-  const response = await fetch(
-    `https://rickandmortyapi.com/api/episode/${episodeIds}`,
-  );
-
-  if (!response.ok) {
-    throw new Error(`Could not fetch episodes: ${response.status}`);
-  }
-
-  const data = await response.json();
-
-  return Array.isArray(data) ? data : [data];
-}
 
 export default function CharacterDetailCard({
   character,
@@ -84,10 +59,7 @@ export default function CharacterDetailCard({
     isPending,
     isError,
     refetch,
-  } = useQuery({
-    queryKey: ["episodes", character.id],
-    queryFn: () => fetchEpisodes(character),
-  });
+  } = useEpisodes(character);
 
   // Closes detailcard when "esc" is pressed
   useEffect(() => {
