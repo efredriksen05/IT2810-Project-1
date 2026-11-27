@@ -182,7 +182,7 @@ export default function CharacterDetailCard({
               <span
                 className={`info-field gender-${character.gender.toLowerCase()}`}
               >
-                <span className="gender-symbol">
+                <span className="gender-symbol" aria-hidden="true">
                   {character.gender === "Male" ? (
                     <img src={Mars} alt="" />
                   ) : character.gender === "Female" ? (
@@ -199,11 +199,11 @@ export default function CharacterDetailCard({
               <span
                 className={`info-field status-${character.status.toLowerCase()}`}
               >
-                ● {character.status}
+                <span aria-hidden="true">●</span> {character.status}
               </span>
             </div>
             <div className="origin-section">
-              <img src={Globe} alt="globe-icon" />
+              <img src={Globe} alt="" />
               <div>
                 <p>Origin</p>
                 {character.origin.name}

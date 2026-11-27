@@ -8,7 +8,13 @@ function HeroPage() {
     <header className="hero">
       <div className="hero-content">
         <div className="hero-text">
-          <img className="logo" src={Logo} alt="Rick and Morty" />
+          <h1 className="hero-title">
+            <img
+              className="logo"
+              src={Logo}
+              alt="Rick and Morty Character Explorer"
+            />
+          </h1>
 
           <p className="hero-description">
             Explore every character in the TV universe Rick and Morty. Enter an
