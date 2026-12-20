@@ -146,3 +146,10 @@ During development, our use of AI has been limited. Any code written with the as
 We also found that establishing a shared standard for documenting AI-assisted code made it easier to be transparent about the use of AI and to review each other's work. Knowing which parts were developed with AI assistance made it easier to discuss the reasoning behind the code and evaluate whether we understood and agreed with the proposed solutions. At the same time, we recognize that we could probably have achieved a higher development speed by using AI more actively, and AI might also have helped us identify more efficient solutions in some areas. However, for this project, we felt that the benefits of prioritizing learning, transparency, and understanding outweighed the potential increase in productivity. We therefore intend to continue using this approach while gradually increasing our use of AI as our own knowledge and ability to evaluate its output improve.
 
 In the final improvement phase, we used AI more actively as an assistant. AI helped us review the project against the requirements, find remaining issues and assist with implementing and testing some of the improvements. As before, AI-assisted code is marked with a comment, and all changes were reviewed by another group member through pull requests before they were merged. Since we now had a better understanding of the project and the technologies, it was easier to evaluate the suggestions and decide what to keep.
+
+## Credits & Attributions
+
+- **Rick and Morty portal image:** [CleanPNG](https://www.cleanpng.com/png-portal-morty-smith-rick-sanchez-t-shirt-hoodie-por-0k8zot/) (Contributor: Armanm).
+
+- **Image:** [Image hosted by Flixster](https://resizing.flixster.com/PqdOlE5A1J4AiX4239nY4Lj1tj8=/fit-in/352x330/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p33270031_e_h10_aa.jpg).
+  Source: Flixster. Copyright belongs to the respective rights holder.
